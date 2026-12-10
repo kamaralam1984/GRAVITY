@@ -133,8 +133,6 @@ function MissionSection() {
               {[
                 { label: 'Founded 2022', emoji: '📅' },
                 { label: 'HQ: Nairobi, Kenya', emoji: '📍' },
-                { label: '50+ Countries', emoji: '🌍' },
-                { label: '50,000+ Families', emoji: '👨‍👩‍👧' },
               ].map(({ label, emoji }) => (
                 <div
                   key={label}
@@ -534,7 +532,7 @@ function AboutCTA() {
           className="text-4xl md:text-5xl font-extrabold text-[#F8FAFC] mb-4"
           style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
         >
-          Join 50,000+ families
+          Join families across India
           <br />
           <span className="bg-gradient-to-r from-blue-400 to-violet-400 bg-clip-text text-transparent">
             already using KVL Track

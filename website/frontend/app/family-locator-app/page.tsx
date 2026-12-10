@@ -101,7 +101,7 @@ const FAQS = [
   },
   {
     q: 'Does it work internationally?',
-    a: 'Yes. KVL Track family locator works in 127 countries with no additional setup. GPS works globally, and the app automatically uses local Wi-Fi and cell networks for supplemental accuracy. International roaming data usage is optimised to minimise costs — KVL Track uses compressed location packets designed to work within typical roaming data allowances.',
+    a: 'Yes. KVL Track family locator works anywhere with GPS and mobile data, with no additional setup. GPS works globally, and the app automatically uses local Wi-Fi and cell networks for supplemental accuracy. International roaming data usage is optimised to minimise costs — KVL Track uses compressed location packets designed to work within typical roaming data allowances.',
   },
   {
     q: 'How often is location updated?',
@@ -132,7 +132,7 @@ export default function FamilyLocatorAppPage() {
               <motion.div initial={{ opacity: 0, x: -40 }} animate={heroInView ? { opacity: 1, x: 0 } : {}} transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}>
                 <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: 'rgba(75,128,240,0.1)', border: '1px solid rgba(75,128,240,0.25)', borderRadius: 999, padding: '6px 14px', marginBottom: 20 }}>
                   <MapPin size={14} color="#4B80F0" />
-                  <span style={{ fontSize: 12, fontWeight: 600, color: '#4B80F0', fontFamily: "'Inter', sans-serif" }}>3-Metre GPS Accuracy • 127 Countries</span>
+                  <span style={{ fontSize: 12, fontWeight: 600, color: '#4B80F0', fontFamily: "'Inter', sans-serif" }}>Live GPS location</span>
                 </div>
                 <h1 style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: 'clamp(2.2rem, 5vw, 3.6rem)', fontWeight: 800, lineHeight: 1.1, color: 'var(--text-primary)', marginBottom: 24 }}>
                   Find Anyone in Your Family{' '}
@@ -152,7 +152,7 @@ export default function FamilyLocatorAppPage() {
                   </Link>
                 </div>
                 <div style={{ display: 'flex', gap: 28, flexWrap: 'wrap' }}>
-                  {[{ val: '2.5M+', label: 'Families Using Locator' }, { val: '127', label: 'Countries' }, { val: '3m', label: 'GPS Accuracy' }].map(s => (
+                  {[{ val: 'Free', label: 'To start' }, { val: 'Live', label: 'GPS map' }, { val: '1-tap', label: 'SOS' }].map(s => (
                     <div key={s.label}>
                       <div style={{ fontSize: '1.5rem', fontWeight: 800, color: '#4B80F0', fontFamily: "'Plus Jakarta Sans', sans-serif" }}>{s.val}</div>
                       <div style={{ fontSize: 11, color: 'var(--text-muted)', fontFamily: "'Inter', sans-serif" }}>{s.label}</div>
@@ -299,7 +299,7 @@ export default function FamilyLocatorAppPage() {
               Your Family. One Map. Always Together.
             </h2>
             <p style={{ fontFamily: "'Inter', sans-serif", color: 'rgba(255,255,255,0.6)', maxWidth: 520, margin: '0 auto 40px', lineHeight: 1.75 }}>
-              Free for up to 4 family members. Works in 127 countries. 3-metre accuracy. No credit card required.
+              Free for up to 4 family members. Works anywhere with GPS. No credit card required.
             </p>
             <div style={{ display: 'flex', gap: 16, justifyContent: 'center', flexWrap: 'wrap' }}>
               <Link href="/pricing" style={{ background: '#4B80F0', color: '#fff', padding: '15px 36px', borderRadius: 12, textDecoration: 'none', fontWeight: 700, fontSize: '1.05rem', display: 'inline-flex', alignItems: 'center', gap: 8, boxShadow: '0 0 28px rgba(75,128,240,0.35)', fontFamily: "'Inter', sans-serif" }}>

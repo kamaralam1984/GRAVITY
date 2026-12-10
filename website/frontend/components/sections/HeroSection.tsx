@@ -103,7 +103,6 @@ const BADGES = [
 const STATS = [
   { dot: '#D4A853', label: 'AI Guardian Active', icon: '🧠' },
   { dot: '#10B981', label: '99.9% Uptime', icon: null },
-  { dot: '#3B82F6', label: '50+ Countries', icon: null },
   { dot: '#A855F7', label: 'Military Grade Encryption', icon: null },
 ];
 
@@ -267,7 +266,7 @@ export default function HeroSection() {
                     style={{ backgroundColor: isDark ? '#D4A853' : '#B8720A' }}
                   />
                 </span>
-                Trusted by 50,000+ Families Worldwide
+                Built for Indian Families
               </span>
             </motion.div>
 
@@ -419,7 +418,7 @@ export default function HeroSection() {
               </motion.a>
             </motion.div>
 
-            {/* 4c. App Store badges */}
+            {/* 4c. Install buttons (web app; KVL Track is not on the app stores yet) */}
             <motion.div {...fadeUp(0.48)} className="flex flex-wrap gap-3 mt-4">
               {/* App Store */}
               <motion.a
@@ -438,8 +437,8 @@ export default function HeroSection() {
                   <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
                 </svg>
                 <div className="leading-tight">
-                  <div className="text-[8px] opacity-70">Download on the</div>
-                  <div className="text-xs font-semibold">App Store</div>
+                  <div className="text-[8px] opacity-70">Install on</div>
+                  <div className="text-xs font-semibold">iPhone</div>
                 </div>
               </motion.a>
 
@@ -460,8 +459,8 @@ export default function HeroSection() {
                   <path d="M3.18 23.76c.32.18.68.24 1.04.18L15.66 12 12 8.34 3.18 23.76zm18.07-11.2l-2.84-1.66-3.23 3.1 3.23 3.1 2.87-1.68c.82-.48.82-1.38-.03-1.86zM1.05 1.28C.98 1.49.95 1.72.95 1.97V22c0 .25.03.49.1.7L12.34 12 1.05 1.28zm13.47 9.38l-10.85-10c-.12-.11-.25-.2-.4-.26L14.52 12l-3.23-3.1 3.23-2.24z"/>
                 </svg>
                 <div className="leading-tight">
-                  <div className="text-[8px] opacity-70">Get it on</div>
-                  <div className="text-xs font-semibold">Google Play</div>
+                  <div className="text-[8px] opacity-70">Install on</div>
+                  <div className="text-xs font-semibold">Android</div>
                 </div>
               </motion.a>
             </motion.div>
@@ -488,7 +487,7 @@ export default function HeroSection() {
                 className="text-sm"
                 style={{ color: 'var(--text-muted)', fontFamily: "'Inter', sans-serif" }}
               >
-                <strong style={{ color: 'var(--text-secondary)' }}>50,000+</strong> families trust KVL Track
+                Free to start · <strong style={{ color: 'var(--text-secondary)' }}>no credit card</strong>
               </span>
             </motion.div>
 
@@ -861,7 +860,7 @@ export default function HeroSection() {
             className="text-[10px] font-medium"
             style={{ color: isDark ? 'rgba(240,237,232,0.55)' : 'rgba(15,17,23,0.5)', fontFamily: "'Inter', sans-serif" }}
           >
-            GDPR · SOC 2 · ISO 27001 · HIPAA
+            HTTPS encrypted · No data selling
           </span>
         </motion.div>
       </div>

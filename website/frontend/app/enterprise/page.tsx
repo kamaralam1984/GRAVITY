@@ -55,7 +55,7 @@ const TARGET_MARKETS = [
   {
     icon: '🏥',
     title: 'Hospitals & Clinics',
-    desc: 'HIPAA-ready staff and patient family safety. Asset tracking, emergency response, and shift-based monitoring.',
+    desc: 'Staff and patient family safety. Emergency response and shift-based monitoring.',
     color: '#EF4444',
     rgb: '239,68,68',
   },
@@ -121,7 +121,7 @@ const KEY_FEATURES = [
   {
     icon: '✅',
     title: 'Compliance Dashboard',
-    desc: 'Live GDPR / ISO 27001 / SOC 2 status board. Automated compliance scoring and gap reports.',
+    desc: 'Privacy and data-protection settings for your organisation in one place.',
     color: '#EF4444',
     rgb: '239,68,68',
   },
@@ -255,8 +255,6 @@ const PRICING_TIERS = [
       'Custom integrations',
       'Dedicated infrastructure',
       '99.95% SLA',
-      'SOC 2 Type II report',
-      'HIPAA / ISO 27001',
       '24/7 phone support',
       'Quarterly pen testing',
     ],
@@ -267,8 +265,6 @@ const PRICING_TIERS = [
 ]
 
 const TRUST_BADGES = [
-  { label: 'ISO 27001', icon: '📋', sub: 'Certified' },
-  { label: 'SOC 2 Type II', icon: '🛡️', sub: 'Compliant' },
   { label: 'GDPR', icon: '🇪🇺', sub: 'Compliant' },
   { label: '99.9% SLA', icon: '⚡', sub: 'Guaranteed' },
 ]
@@ -431,7 +427,7 @@ function HeroSection() {
           style={{ fontFamily: "'Inter', sans-serif", color: 'var(--text-secondary)' }}
         >
           Deploy KVL Track across your entire organization — schools, hospitals, NGOs, or corporations.
-          Multi-tenant architecture, white-label ready, SOC 2 certified, and 99.9% SLA guaranteed.
+          Multi-tenant architecture and white-label ready. Talk to us about your requirements.
         </motion.p>
 
         {/* CTAs */}
@@ -1185,8 +1181,6 @@ function TrustBar() {
       <div className="max-w-5xl mx-auto px-6">
         <div className="flex flex-wrap justify-center gap-5">
           {[
-            { badge: 'ISO 27001', icon: '📋', desc: 'Information Security Certified' },
-            { badge: 'SOC 2 Type II', icon: '🛡️', desc: 'Security Controls Audited' },
             { badge: 'GDPR', icon: '🇪🇺', desc: 'EU Data Privacy Compliant' },
             { badge: '99.9% SLA', icon: '⚡', desc: 'Uptime Guaranteed' },
           ].map((item, i) => (
@@ -1607,7 +1601,7 @@ function BottomCta() {
               className="text-lg mb-10 max-w-xl mx-auto"
               style={{ color: 'var(--text-secondary)', fontFamily: "'Inter', sans-serif" }}
             >
-              Join 5,600+ organizations already using KVL Track to keep their people safe.
+              Talk to us about keeping your people safe with KVL Track.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
               <a

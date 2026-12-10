@@ -85,10 +85,8 @@ const FEATURES = [
 ]
 
 const STATS = [
-  { value: '8.2M+', label: 'Children Protected Globally', color: '#4B80F0' },
   { value: '3m', label: 'GPS Accuracy', color: '#10B981' },
   { value: '< 3s', label: 'SOS Alert Delivery', color: '#EF4444' },
-  { value: '4.9★', label: 'Parent App Rating', color: '#D4A853' },
 ]
 
 const TESTIMONIALS = [
@@ -164,7 +162,7 @@ export default function ChildSafetyAppPage() {
                 color: '#4B80F0', borderRadius: 999, padding: '6px 18px',
                 fontSize: '0.82rem', fontWeight: 600, letterSpacing: '0.08em', textTransform: 'uppercase',
               }}>
-                Child Safety App — Trusted by 8.2M+ Families
+                Child Safety App — Built for Indian Families
               </span>
             </motion.div>
 

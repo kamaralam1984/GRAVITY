@@ -401,7 +401,7 @@ export default function DownloadCTA() {
           className="mt-6 text-lg max-w-lg mx-auto leading-relaxed"
           style={{ color: 'rgba(255,255,255,0.65)' }}
         >
-          Join 50,000+ families already protected by KVL Track.
+          Free to start. Install in seconds, right from this website.
         </motion.p>
 
         {/* Primary APK download button */}

@@ -8,7 +8,7 @@ const inter = { variable: '--font-inter' }
 const plusJakartaSans = { variable: '--font-display' }
 
 export const metadata = {
-  metadataBase: new URL('https://gravity.kvlbusinesssolutions.com'),
+  metadataBase: new URL('https://kvltrack.kvlbusinesssolutions.com'),
   title: {
     default: "KVL Track — What Pulls You Together | Family Safety App",
     template: "%s | KVL Track by KVL Business Solutions",
@@ -20,7 +20,7 @@ export const metadata = {
   openGraph: {
     type: "website",
     locale: "en_IN",
-    url: "https://gravity.kvlbusinesssolutions.com",
+    url: "https://kvltrack.kvlbusinesssolutions.com",
     siteName: "KVL Track by KVL Business Solutions",
     title: "KVL Track — What Pulls You Together",
     description: "Real-time family location sharing, SOS alerts, and smart geofencing. Know your family is safe, always.",

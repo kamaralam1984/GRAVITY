@@ -30,7 +30,7 @@ const FAQ_EXTENDED = [
   {
     question: 'Is my location data safe and private?',
     answer:
-      'All location data is end-to-end encrypted. We never sell or share your data with third parties or advertisers. You control who sees your location, and you can delete all your data from the app at any time.',
+      'All location data travels over encrypted HTTPS connections. We never sell or share your data with third parties or advertisers. You control who sees your location, and you can delete all your data from the app at any time.',
   },
   {
     question: 'How many members can join my circle?',
@@ -423,7 +423,7 @@ function EnterpriseSection() {
             </ul>
             <div className="mt-8 flex items-center gap-3 text-sm text-[#94A3B8]" style={{ fontFamily: "'Inter', sans-serif" }}>
               <Users size={16} className="text-violet-300" />
-              <span>Trusted by schools, healthcare providers, and NGOs in 30+ countries</span>
+              <span>For schools, healthcare providers and NGOs</span>
             </div>
           </div>
 

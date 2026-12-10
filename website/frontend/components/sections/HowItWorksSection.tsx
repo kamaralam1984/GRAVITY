@@ -24,7 +24,7 @@ const steps = [
     id: 1,
     num: '01',
     title: 'Download & Sign Up',
-    description: 'Get KVL Track free from App Store or Play Store. No credit card needed.',
+    description: 'Install KVL Track free from this website on any phone. No credit card needed.',
     screen: 'download',
   },
   {
@@ -102,13 +102,13 @@ function DownloadScreen() {
           <svg width="14" height="14" viewBox="0 0 24 24" fill="white">
             <path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.7 9.05 7.4c1.42.07 2.41.77 3.24.82 1.24-.21 2.43-.96 3.76-.84 1.6.16 2.8.82 3.57 2.07-3.27 1.96-2.49 6.33.63 7.53-.74 1.88-1.68 3.73-3.2 5.3ZM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25Z"/>
           </svg>
-          <span className="text-white text-[10px] font-semibold">App Store</span>
+          <span className="text-white text-[10px] font-semibold">iPhone</span>
         </div>
         <div className="flex-1 rounded-xl py-2.5 flex items-center justify-center gap-1.5 border" style={{ background: 'rgba(0,0,0,0.5)', borderColor: 'rgba(255,255,255,0.1)' }}>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="white">
             <path d="M3.18 23.76c.28.15.6.2.92.14l12.1-7.22-2.76-2.77-10.26 9.85zM20.8 10.29L17.56 8.4l-3.08 3.08 3.08 3.08 3.27-1.9c.93-.55.93-2.02-.03-2.37zM2.09.52C1.78.9 1.6 1.45 1.6 2.1v19.8c0 .65.18 1.2.5 1.58l.08.08 11.1-11.1v-.26L2.17.44l-.08.08zM12.62 8.22l2.94-2.94L3.47.5C3.14.33 2.78.29 2.48.44l10.14 7.78z"/>
           </svg>
-          <span className="text-white text-[10px] font-semibold">Google Play</span>
+          <span className="text-white text-[10px] font-semibold">Android</span>
         </div>
       </div>
 
@@ -122,7 +122,7 @@ function DownloadScreen() {
             </div>
           ))}
         </div>
-        <p className="text-xs" style={{ color: 'rgba(255,255,255,0.4)' }}>50,000+ families joined</p>
+        <p className="text-xs" style={{ color: 'rgba(255,255,255,0.4)' }}>Free to join</p>
       </div>
     </div>
   )

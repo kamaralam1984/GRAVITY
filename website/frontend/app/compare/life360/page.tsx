@@ -217,7 +217,7 @@ export default function CompareLife360() {
               lineHeight: 1.75,
             }}
           >
-            Why 50,000+ families switched to KVL Track. This is an honest, feature-by-feature comparison — no spin, no cherry-picking. We believe the facts speak for themselves.
+            Why families choose KVL Track. This is an honest, feature-by-feature comparison — no spin, no cherry-picking. We believe the facts speak for themselves.
           </motion.p>
 
           <motion.p
@@ -859,7 +859,7 @@ export default function CompareLife360() {
             Start Your Free Family Safety Journey Today
           </h2>
           <p style={{ color: "rgba(255,255,255,0.6)", maxWidth: 520, margin: "0 auto 40px", lineHeight: 1.75 }}>
-            Join 50,000+ Indian families who made the switch. Better privacy, better features, better price. No credit card needed to start.
+            Try KVL Track free. Better privacy, better features, better price. No credit card needed to start.
           </p>
           <div style={{ display: "flex", gap: 16, justifyContent: "center", flexWrap: "wrap", marginBottom: 24 }}>
             <Link

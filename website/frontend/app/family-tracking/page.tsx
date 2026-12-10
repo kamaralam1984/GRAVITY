@@ -250,7 +250,7 @@ export default function FamilyTrackingPage() {
                   </motion.a>
                 </div>
                 <div style={{ display: 'flex', gap: 28, marginTop: 32, flexWrap: 'wrap' }}>
-                  {[{ val: '2M+', label: 'Families Protected' }, { val: '99.9%', label: 'Uptime' }, { val: '4.9★', label: 'App Rating' }].map(s => (
+                  {[{ val: 'Free', label: 'To start' }, { val: 'Live', label: 'GPS map' }, { val: '1-tap', label: 'SOS' }].map(s => (
                     <div key={s.label}>
                       <div style={{ fontSize: 24, fontWeight: 800, color: 'var(--text-primary)', fontFamily: "'Plus Jakarta Sans', sans-serif" }}>{s.val}</div>
                       <div style={{ fontSize: 12, color: 'var(--text-muted)', fontFamily: "'Inter', sans-serif" }}>{s.label}</div>

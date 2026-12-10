@@ -1,14 +1,11 @@
 export const metadata = {
   title: 'Security & Privacy | KVL Track Family Safety',
   description:
-    'Zero Trust security architecture, 256-bit end-to-end encryption, GDPR compliant family safety app. ISO 27001 certified. SOC 2 Type II. Your data stays yours.',
+    'How KVL Track protects your family data: encrypted connections (HTTPS), login-protected data, and no selling of your data.',
   keywords: [
     'family safety security',
-    'end-to-end encryption family app',
     'GDPR compliant safety app',
     'zero trust security',
-    'ISO 27001 safety platform',
-    'SOC 2 family tracking',
   ],
 }
 

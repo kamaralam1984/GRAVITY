@@ -86,33 +86,6 @@ const CERTIFICATIONS = [
     color: '#4B80F0',
     rgb: '75,128,240',
   },
-  {
-    label: 'ISO 27001',
-    icon: '📋',
-    fullName: 'Information Security Management',
-    status: 'Certified',
-    desc: 'International standard for information security. Our ISMS is annually audited by an accredited third-party certification body.',
-    color: '#D4A853',
-    rgb: '212,168,83',
-  },
-  {
-    label: 'SOC 2 Type II',
-    icon: '🛡️',
-    fullName: 'Service Organization Control 2',
-    status: 'Compliant',
-    desc: 'AICPA security controls audit covering Security, Availability, and Confidentiality trust service criteria.',
-    color: '#10B981',
-    rgb: '16,185,129',
-  },
-  {
-    label: 'HIPAA Ready',
-    icon: '🏥',
-    fullName: 'Health Insurance Portability Act',
-    status: 'Ready',
-    desc: 'Healthcare data handling controls in place. BAA (Business Associate Agreements) available for healthcare enterprise clients.',
-    color: '#8B5CF6',
-    rgb: '139,92,246',
-  },
 ]
 
 const SECOPS_ITEMS = [
@@ -311,8 +284,6 @@ function HeroSection() {
           {[
             { label: '256-bit AES-GCM', sub: 'Encryption' },
             { label: 'Zero Knowledge', sub: 'Key Management' },
-            { label: 'ISO 27001', sub: 'Certified' },
-            { label: 'SOC 2 Type II', sub: 'Compliant' },
           ].map((item) => (
             <div
               key={item.label}

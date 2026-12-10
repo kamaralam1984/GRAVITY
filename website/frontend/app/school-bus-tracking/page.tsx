@@ -122,7 +122,7 @@ export default function SchoolBusTrackingPage() {
 
             <motion.div initial={{ opacity: 0, y: 20 }} animate={heroInView ? { opacity: 1, y: 0 } : {}} transition={{ delay: 0.1 }} style={{ marginBottom: 20 }}>
               <span style={{ background: 'rgba(16,185,129,0.1)', border: '1px solid rgba(16,185,129,0.25)', color: '#10B981', borderRadius: 999, padding: '6px 18px', fontSize: '0.82rem', fontWeight: 600, letterSpacing: '0.08em', textTransform: 'uppercase' }}>
-                School Bus Tracking — 2,400+ Schools | 45,000+ Buses
+                School Bus Tracking
               </span>
             </motion.div>
 
@@ -310,7 +310,7 @@ export default function SchoolBusTrackingPage() {
               Is Your School on KVL Track?
             </h2>
             <p style={{ fontFamily: "'Inter', sans-serif", color: 'rgba(255,255,255,0.6)', maxWidth: 520, margin: '0 auto 40px', lineHeight: 1.75 }}>
-              If your school already uses KVL Track, download the parent app and link your account free. If not, invite your school to join 2,400+ schools on the KVL Track network.
+              If your school already uses KVL Track, download the parent app and link your account free. If not, invite your school to join KVL Track.
             </p>
             <div style={{ display: 'flex', gap: 16, justifyContent: 'center', flexWrap: 'wrap' }}>
               <Link href="/pricing" style={{ background: '#10B981', color: '#fff', padding: '15px 36px', borderRadius: 12, textDecoration: 'none', fontWeight: 700, fontSize: '1.05rem', display: 'inline-flex', alignItems: 'center', gap: 8, boxShadow: '0 0 28px rgba(16,185,129,0.3)', fontFamily: "'Inter', sans-serif" }}>

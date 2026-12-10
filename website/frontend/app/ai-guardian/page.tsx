@@ -1246,7 +1246,7 @@ export default function AIGuardianPage() {
           >
             {[
               '94% prediction accuracy',
-              'Trusted by 50,000+ families',
+              'Built for Indian families',
               'End-to-end encrypted',
               'Cancel anytime',
             ].map((trust) => (

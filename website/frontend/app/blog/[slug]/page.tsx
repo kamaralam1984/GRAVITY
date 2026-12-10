@@ -125,7 +125,7 @@ const ALL_POSTS: PostMeta[] = [
     category: 'Company',
     categorySlug: 'company',
     excerpt:
-      'Privacy and safety are not opposites — they are partners. KVL Track is built on a consent-first model: nobody is tracked without explicit opt-in and location history is encrypted using AES-256.',
+      'Privacy and safety are not opposites — they are partners. KVL Track is built on a consent-first model: nobody is tracked without explicit opt-in and location data travels over encrypted (HTTPS) connections.',
     author: 'Kavitha Krishnan',
     authorSlug: 'kavitha-krishnan',
     date: 'May 7, 2025',
@@ -782,9 +782,9 @@ const POST_BODIES: Record<string, React.ReactNode> = {
       </ArticleP>
       <ArticleUL
         items={[
-          <><Bold>Data localisation:</Bold> All location data from Indian users is stored exclusively on servers located within India, in ISO 27001:2022-certified data centres in Mumbai and Chennai.</>,
+          <><Bold>Data localisation:</Bold> Location data is stored on our own servers and is only reachable through logged-in, family-restricted access.</>,
           <><Bold>Purpose limitation:</Bold> Location data collected for family safety features is used exclusively for those features. It is never used for advertising, profiling, or third-party analytics.</>,
-          <><Bold>Data minimisation:</Bold> We collect only what is necessary. KVL Track does not access your contacts, messages, photos, or any sensor data beyond location and (optionally) crash-detection accelerometer readings.</>,
+          <><Bold>Data minimisation:</Bold> We collect only what a feature needs. Optional child-monitoring features (such as call logs, messages or camera) work only on a child's device, only after the parent turns them on, and are visible to that family alone.</>,
           <><Bold>Right to erasure:</Bold> Users can export or delete all their data from within the app in under 60 seconds, with no barriers or multi-day waiting periods.</>,
         ]}
       />
@@ -1199,7 +1199,7 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
   return (
     <>
       <JsonLd data={buildArticleSchema({ title: post.title, excerpt: post.excerpt, author: post.author, date: post.date, slug: post.slug, category: post.category })} />
-      <JsonLd data={buildBreadcrumbSchema([{name:'Home',url:'https://gravity.kvlbusinesssolutions.com'},{name:'Blog',url:'https://gravity.kvlbusinesssolutions.com/blog'},{name:post.title,url:'https://gravity.kvlbusinesssolutions.com/blog/'+post.slug}])} />
+      <JsonLd data={buildBreadcrumbSchema([{name:'Home',url:'https://kvltrack.kvlbusinesssolutions.com'},{name:'Blog',url:'https://kvltrack.kvlbusinesssolutions.com/blog'},{name:post.title,url:'https://kvltrack.kvlbusinesssolutions.com/blog/'+post.slug}])} />
       <Navbar />
 
       <main style={{ background: 'var(--bg)', minHeight: '100vh' }}>
@@ -1617,7 +1617,7 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
                     KVL Track Journal
                   </p>
                   <p style={{ fontSize: 12, color: 'var(--text-muted)', marginBottom: 14, lineHeight: 1.6 }}>
-                    Family safety tips delivered every two weeks. Join 28,000+ families.
+                    Family safety tips delivered every two weeks.
                   </p>
                   <form onSubmit={handleSubscribe}>
                     <input

@@ -112,7 +112,7 @@ const FAQS = [
   },
   {
     q: 'Does it work abroad?',
-    a: "Yes. KVL Track personal safety app works in 127 countries with full functionality. Journey sharing, SOS alerts, and check-in reminders all work internationally. SMS fallback ensures SOS is delivered even without mobile data. The app automatically adapts to local emergency numbers (112 in Europe, 911 in North America, 999 in UK, 100 in India) when the emergency services integration option is enabled.",
+    a: "Yes. KVL Track personal safety app works anywhere with GPS and mobile data. Journey sharing, SOS alerts, and check-in reminders all work internationally. SMS fallback ensures SOS is delivered even without mobile data. The app automatically adapts to local emergency numbers (112 in Europe, 911 in North America, 999 in UK, 100 in India) when the emergency services integration option is enabled.",
   },
 ]
 
@@ -135,7 +135,7 @@ export default function PersonalSafetyAppPage() {
               <motion.div initial={{ opacity: 0, x: -40 }} animate={heroInView ? { opacity: 1, x: 0 } : {}} transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}>
                 <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: 'rgba(139,92,246,0.1)', border: '1px solid rgba(139,92,246,0.25)', borderRadius: 999, padding: '6px 14px', marginBottom: 20 }}>
                   <Shield size={14} color="#8B5CF6" />
-                  <span style={{ fontSize: 12, fontWeight: 600, color: '#8B5CF6', fontFamily: "'Inter', sans-serif" }}>Personal Safety App — 127 Countries</span>
+                  <span style={{ fontSize: 12, fontWeight: 600, color: '#8B5CF6', fontFamily: "'Inter', sans-serif" }}>Personal Safety App</span>
                 </div>
                 <h1 style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: 'clamp(2.2rem, 5vw, 3.6rem)', fontWeight: 800, lineHeight: 1.1, color: 'var(--text-primary)', marginBottom: 24 }}>
                   Go Anywhere.
@@ -156,7 +156,7 @@ export default function PersonalSafetyAppPage() {
                   </Link>
                 </div>
                 <div style={{ display: 'flex', gap: 28, flexWrap: 'wrap' }}>
-                  {[{ val: '800K+', label: 'Solo Travellers' }, { val: '127', label: 'Countries' }, { val: '4.9★', label: 'Rating' }].map(s => (
+                  {[{ val: 'Free', label: 'To start' }, { val: '1-tap', label: 'SOS' }, { val: 'Live', label: 'Journey sharing' }].map(s => (
                     <div key={s.label}>
                       <div style={{ fontSize: '1.5rem', fontWeight: 800, color: '#8B5CF6', fontFamily: "'Plus Jakarta Sans', sans-serif" }}>{s.val}</div>
                       <div style={{ fontSize: 11, color: 'var(--text-muted)', fontFamily: "'Inter', sans-serif" }}>{s.label}</div>
@@ -319,7 +319,7 @@ export default function PersonalSafetyAppPage() {
               You Deserve to Feel Safe. Anywhere.
             </h2>
             <p style={{ fontFamily: "'Inter', sans-serif", color: 'rgba(255,255,255,0.6)', maxWidth: 520, margin: '0 auto 40px', lineHeight: 1.75 }}>
-              Free to download. Works in 127 countries. Journey sharing, check-ins, SOS, and fake call — all free. No credit card required.
+              Free to start. Works anywhere with GPS. Journey sharing, check-ins, SOS, and fake call — all free. No credit card required.
             </p>
             <div style={{ display: 'flex', gap: 16, justifyContent: 'center', flexWrap: 'wrap' }}>
               <Link href="/pricing" style={{ background: '#8B5CF6', color: '#fff', padding: '15px 36px', borderRadius: 12, textDecoration: 'none', fontWeight: 700, fontSize: '1.05rem', display: 'inline-flex', alignItems: 'center', gap: 8, boxShadow: '0 0 28px rgba(139,92,246,0.35)', fontFamily: "'Inter', sans-serif" }}>

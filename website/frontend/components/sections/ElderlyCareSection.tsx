@@ -223,7 +223,7 @@ export default function ElderlyCareSection() {
               className="text-sm mb-6"
               style={{ color: 'rgba(212,168,83,0.75)' }}
             >
-              ★ Trusted by <strong className="text-amber-300">12,000+ elderly users</strong> in 28 countries
+              ★ Made for <strong className="text-amber-300">elderly parents</strong> and the families who care for them
             </motion.p>
 
             {/* CTA Button */}

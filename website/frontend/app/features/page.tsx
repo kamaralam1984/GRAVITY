@@ -193,7 +193,6 @@ export default function FeaturesPage() {
             <div className="flex flex-wrap justify-center gap-3 mt-8">
               {[
                 { label: '14 Features', color: 'text-blue-300' },
-                { label: '50,000+ Families', color: 'text-violet-300' },
                 { label: 'iOS & Android', color: 'text-emerald-300' },
                 { label: 'Free to Start', color: 'text-amber-300' },
               ].map(({ label, color }) => (

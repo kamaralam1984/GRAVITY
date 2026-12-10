@@ -168,7 +168,7 @@ export async function generateMetadata({
 
   return {
     title: `Family Safety App in ${city.name} | GPS Tracker — KVL Track`,
-    description: `KVL Track keeps ${city.name} families safe with real-time GPS tracking, SOS alerts, and smart geofencing. 50,000+ Indian families trust KVL Track. Free to download.`,
+    description: `KVL Track keeps ${city.name} families safe with real-time GPS tracking, SOS alerts, and smart geofencing. Built for Indian families. Free to download.`,
     keywords: [
       `family safety app ${city.name.toLowerCase()}`,
       `GPS tracker ${city.name.toLowerCase()}`,
@@ -178,11 +178,11 @@ export async function generateMetadata({
     openGraph: {
       title: `Family Safety App in ${city.name} — KVL Track`,
       description: `Join families in ${city.name}, ${city.state} staying safe with KVL Track's real-time GPS tracking, SOS alerts, and smart geofencing.`,
-      url: `https://gravity.kvlbusinesssolutions.com/locations/${params.city}`,
+      url: `https://kvltrack.kvlbusinesssolutions.com/locations/${params.city}`,
       siteName: 'KVL Track by KVL Business Solutions',
       images: [
         {
-          url: 'https://gravity.kvlbusinesssolutions.com/og-image.svg',
+          url: 'https://kvltrack.kvlbusinesssolutions.com/og-image.svg',
           width: 1200,
           height: 630,
           alt: `KVL Track Family Safety App ${city.name}`,
@@ -195,10 +195,10 @@ export async function generateMetadata({
       card: 'summary_large_image',
       title: `KVL Track Family Safety App — ${city.name}`,
       description: `GPS tracking & SOS alerts for ${city.name} families.`,
-      images: ['https://gravity.kvlbusinesssolutions.com/og-image.svg'],
+      images: ['https://kvltrack.kvlbusinesssolutions.com/og-image.svg'],
     },
     alternates: {
-      canonical: `https://gravity.kvlbusinesssolutions.com/locations/${params.city}`,
+      canonical: `https://kvltrack.kvlbusinesssolutions.com/locations/${params.city}`,
     },
   }
 }
@@ -211,9 +211,9 @@ function buildLocalBusinessSchema(city: CityData, citySlug: string) {
     '@type': 'LocalBusiness',
     name: `KVL Track by KVL Business Solutions — ${city.name}`,
     description: `Family safety app serving ${city.name}, ${city.state}. Real-time GPS tracking, SOS alerts, and smart geofencing for ${city.population} residents.`,
-    url: `https://gravity.kvlbusinesssolutions.com/locations/${citySlug}`,
-    logo: 'https://gravity.kvlbusinesssolutions.com/logo.svg',
-    image: 'https://gravity.kvlbusinesssolutions.com/og-image.svg',
+    url: `https://kvltrack.kvlbusinesssolutions.com/locations/${citySlug}`,
+    logo: 'https://kvltrack.kvlbusinesssolutions.com/logo.svg',
+    image: 'https://kvltrack.kvlbusinesssolutions.com/og-image.svg',
     areaServed: {
       '@type': 'City',
       name: city.name,
@@ -226,7 +226,7 @@ function buildLocalBusinessSchema(city: CityData, citySlug: string) {
     parentOrganization: {
       '@type': 'Organization',
       name: 'KVL Business Solutions Technologies Pvt Ltd',
-      url: 'https://gravity.kvlbusinesssolutions.com',
+      url: 'https://kvltrack.kvlbusinesssolutions.com',
     },
   }
 }
@@ -240,19 +240,19 @@ function buildBreadcrumbSchema(city: CityData, citySlug: string) {
         '@type': 'ListItem',
         position: 1,
         name: 'Home',
-        item: 'https://gravity.kvlbusinesssolutions.com',
+        item: 'https://kvltrack.kvlbusinesssolutions.com',
       },
       {
         '@type': 'ListItem',
         position: 2,
         name: 'Locations',
-        item: 'https://gravity.kvlbusinesssolutions.com/locations',
+        item: 'https://kvltrack.kvlbusinesssolutions.com/locations',
       },
       {
         '@type': 'ListItem',
         position: 3,
         name: city.name,
-        item: `https://gravity.kvlbusinesssolutions.com/locations/${citySlug}`,
+        item: `https://kvltrack.kvlbusinesssolutions.com/locations/${citySlug}`,
       },
     ],
   }
@@ -446,12 +446,6 @@ export default function CityPage({ params }: { params: { city: string } }) {
         <div className="max-w-6xl mx-auto">
           <div className="grid grid-cols-2 md:grid-cols-5 gap-6 text-center">
             {[
-              {
-                value: '50,000+',
-                label: 'Families Protected',
-                sub: 'across India',
-              },
-              { value: '4.8★', label: 'App Rating', sub: '10,000+ reviews' },
               { value: '30+', label: 'Cities Covered', sub: 'and growing' },
               { value: '99.9%', label: 'Uptime', sub: 'always reliable' },
               {

@@ -101,7 +101,7 @@ const ALL_POSTS: PostMeta[] = [
     category: 'Company',
     categorySlug: 'company',
     excerpt:
-      'Privacy and safety are not opposites — they are partners. KVL Track is built on a consent-first model: nobody is tracked without explicit opt-in and location history is encrypted using AES-256.',
+      'Privacy and safety are not opposites — they are partners. KVL Track is built on a consent-first model: nobody is tracked without explicit opt-in and location data travels over encrypted (HTTPS) connections.',
     author: 'Kavitha Krishnan',
     authorSlug: 'kavitha-krishnan',
     date: 'May 7, 2025',
@@ -293,7 +293,7 @@ export default function AuthorPage({ params }: { params: { slug: string } }) {
   return (
     <>
       <JsonLd data={buildPersonSchema({ name: author.name, slug: author.slug, bio: author.shortBio, role: author.role })} />
-      <JsonLd data={buildBreadcrumbSchema([{name:'Home',url:'https://gravity.kvlbusinesssolutions.com'},{name:'Blog',url:'https://gravity.kvlbusinesssolutions.com/blog'},{name:author.name,url:'https://gravity.kvlbusinesssolutions.com/blog/authors/'+author.slug}])} />
+      <JsonLd data={buildBreadcrumbSchema([{name:'Home',url:'https://kvltrack.kvlbusinesssolutions.com'},{name:'Blog',url:'https://kvltrack.kvlbusinesssolutions.com/blog'},{name:author.name,url:'https://kvltrack.kvlbusinesssolutions.com/blog/authors/'+author.slug}])} />
       <Navbar />
 
       <main style={{ background: 'var(--bg)', minHeight: '100vh' }}>

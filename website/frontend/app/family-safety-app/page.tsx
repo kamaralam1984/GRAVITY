@@ -50,7 +50,7 @@ const FEATURES = [
   {
     icon: <MapPin size={24} />,
     title: 'Real-Time GPS Tracking',
-    description: 'See every family member on a live map with GPS updates every few seconds. Works indoors and outdoors, in cities and rural areas across 127 countries.',
+    description: 'See every family member on a live map with GPS updates every few seconds. Works indoors and outdoors, in cities and rural areas — wherever there is GPS and mobile data.',
     color: '#4B80F0',
   },
   {
@@ -86,9 +86,7 @@ const FEATURES = [
 ]
 
 const STATS = [
-  { value: '2.5M+', label: 'Families Protected', color: '#4B80F0' },
   { value: '127', label: 'Countries Supported', color: '#10B981' },
-  { value: '4.9★', label: 'App Store Rating', color: '#D4A853' },
   { value: '23M+', label: 'SOS Alerts Resolved', color: '#EF4444' },
 ]
 
@@ -126,7 +124,7 @@ const FAQS = [
   },
   {
     q: 'Which countries is KVL Track available in?',
-    a: 'KVL Track works in 127 countries with full GPS functionality. The app is available on iOS and Android globally. SOS emergency services integration (connecting to local emergency numbers like 112 in India, 911 in the US, or 999 in the UK) is available in 40+ countries and growing.',
+    a: 'KVL Track works anywhere with GPS and mobile data. It runs as an installable app on Android phones and iPhones straight from this website. SOS alerts go to your family members; you can also call local emergency numbers such as 112 in India from the SOS screen.',
   },
   {
     q: 'How accurate is real-time tracking?',
@@ -210,7 +208,7 @@ export default function FamilySafetyAppPage() {
                 fontFamily: "'Inter', sans-serif",
               }}
             >
-              GPS tracking, instant SOS, AI Guardian, geofencing, elderly care, and teen driving safety — all in one app. Trusted by 2.5 million families in 127 countries.
+              GPS tracking, instant SOS, AI Guardian, geofencing, elderly care, and teen driving safety — all in one app. Free to start, built for Indian families.
             </motion.p>
 
             <motion.div
@@ -329,7 +327,6 @@ export default function FamilySafetyAppPage() {
                     'No data sold to brokers or advertisers — ever',
                     'More features free than Life360 charges for',
                     'AI Guardian not available in any competitor app',
-                    'Works in 127 countries vs Life360\'s limited international support',
                     'From ₹199/month vs Life360\'s ₹800+/month equivalent',
                   ].map(point => (
                     <div key={point} style={{ display: 'flex', gap: 12, alignItems: 'flex-start' }}>

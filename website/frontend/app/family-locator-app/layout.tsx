@@ -3,7 +3,7 @@ import type { Metadata } from 'next'
 export const metadata: Metadata = {
   title: 'Family Locator App — KVL Track | Find Any Family Member Instantly',
   description:
-    "Find any family member's real-time location instantly with KVL Track Family Locator. GPS accuracy within 3 meters. Works in 127 countries.",
+    "Find any family member's real-time location instantly with KVL Track Family Locator. Live GPS location for your whole family.",
   keywords: [
     'family locator app',
     'find my family app',
@@ -13,12 +13,12 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Family Locator App — KVL Track | Find Any Family Member Instantly',
     description:
-      "Find any family member's real-time location instantly with KVL Track Family Locator. GPS accuracy within 3 meters. Works in 127 countries.",
-    url: 'https://gravity.kvlbusinesssolutions.com/family-locator-app',
+      "Find any family member's real-time location instantly with KVL Track Family Locator. Live GPS location for your whole family.",
+    url: 'https://kvltrack.kvlbusinesssolutions.com/family-locator-app',
     siteName: 'KVL Track by KVL Business Solutions',
     images: [
       {
-        url: 'https://gravity.kvlbusinesssolutions.com/og-image.svg',
+        url: 'https://kvltrack.kvlbusinesssolutions.com/og-image.svg',
         width: 1200,
         height: 630,
         alt: 'Family Locator App — KVL Track',
@@ -31,11 +31,11 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Family Locator App — KVL Track | Find Any Family Member Instantly',
     description:
-      "Find any family member's real-time location instantly with KVL Track Family Locator. GPS accuracy within 3 meters. Works in 127 countries.",
-    images: ['https://gravity.kvlbusinesssolutions.com/og-image.svg'],
+      "Find any family member's real-time location instantly with KVL Track Family Locator. Live GPS location for your whole family.",
+    images: ['https://kvltrack.kvlbusinesssolutions.com/og-image.svg'],
     creator: '@kvlbusinesssolutions',
   },
-  alternates: { canonical: 'https://gravity.kvlbusinesssolutions.com/family-locator-app' },
+  alternates: { canonical: 'https://kvltrack.kvlbusinesssolutions.com/family-locator-app' },
 }
 
 export default function Layout({ children }: { children: React.ReactNode }) {

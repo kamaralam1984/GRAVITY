@@ -88,7 +88,7 @@ const POSTS = [
     title: 'How KVL Track Protects Your Privacy While Keeping Families Safe',
     category: 'Company' as Category,
     excerpt:
-      'Privacy and safety are not opposites — they are partners. KVL Track is built on a consent-first model: nobody is tracked without explicit opt-in, every circle member sees exactly who can view their location, and location history is encrypted at rest and in transit using AES-256. We never sell your data to advertisers, and our servers are hosted in ISO 27001-certified data centres in India to comply with the DPDP Act 2023. This deep dive into our architecture explains how we balance meaningful family visibility with world-class personal privacy protection.',
+      'Privacy and safety are not opposites — they are partners. KVL Track is built on a consent-first model: nobody is tracked without explicit opt-in, every circle member sees exactly who can view their location, and location data travels over encrypted (HTTPS) connections and is only visible to your own family. We never sell your data to advertisers. This deep dive into our architecture explains how we balance meaningful family visibility with world-class personal privacy protection.',
     author: 'Vikram Nair',
     date: 'May 7, 2025',
     readTime: '5 min read',
@@ -726,7 +726,7 @@ export default function BlogPage() {
                 }}
               >
                 Get the latest family safety tips, KVL Track product updates, and expert parenting
-                insights delivered to your inbox every two weeks. Join 28,000+ families who read
+                insights delivered to your inbox every two weeks. Join families who read
                 the KVL Track Journal.
               </p>
 

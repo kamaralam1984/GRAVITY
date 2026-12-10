@@ -21,11 +21,11 @@ export const metadata: Metadata = {
     title: 'Family Safety App in India | Cities We Serve — KVL Track',
     description:
       'KVL Track family safety app is trusted by families in 30+ Indian cities. Find your city for local GPS tracking, SOS alerts, and smart geofencing.',
-    url: 'https://gravity.kvlbusinesssolutions.com/locations',
+    url: 'https://kvltrack.kvlbusinesssolutions.com/locations',
     siteName: 'KVL Track by KVL Business Solutions',
     images: [
       {
-        url: 'https://gravity.kvlbusinesssolutions.com/og-image.svg',
+        url: 'https://kvltrack.kvlbusinesssolutions.com/og-image.svg',
         width: 1200,
         height: 630,
         alt: 'KVL Track Family Safety App — Cities in India',
@@ -39,10 +39,10 @@ export const metadata: Metadata = {
     title: 'Family Safety App in India | Cities We Serve — KVL Track',
     description:
       'Real-time GPS tracking, SOS alerts & geofencing for families in 30+ Indian cities.',
-    images: ['https://gravity.kvlbusinesssolutions.com/og-image.svg'],
+    images: ['https://kvltrack.kvlbusinesssolutions.com/og-image.svg'],
   },
   alternates: {
-    canonical: 'https://gravity.kvlbusinesssolutions.com/locations',
+    canonical: 'https://kvltrack.kvlbusinesssolutions.com/locations',
   },
 }
 
@@ -166,13 +166,13 @@ const breadcrumbSchema = {
       '@type': 'ListItem',
       position: 1,
       name: 'Home',
-      item: 'https://gravity.kvlbusinesssolutions.com',
+      item: 'https://kvltrack.kvlbusinesssolutions.com',
     },
     {
       '@type': 'ListItem',
       position: 2,
       name: 'Locations',
-      item: 'https://gravity.kvlbusinesssolutions.com/locations',
+      item: 'https://kvltrack.kvlbusinesssolutions.com/locations',
     },
   ],
 }
@@ -188,7 +188,7 @@ const itemListSchema = {
     '@type': 'ListItem',
     position: i + 1,
     name: `Family Safety App in ${city.name}`,
-    url: `https://gravity.kvlbusinesssolutions.com/locations/${city.slug}`,
+    url: `https://kvltrack.kvlbusinesssolutions.com/locations/${city.slug}`,
   })),
 }
 
@@ -230,7 +230,7 @@ export default function LocationsIndexPage() {
         <div className="relative max-w-4xl mx-auto">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#D4A853]/30 bg-[#D4A853]/10 text-[#D4A853] text-sm font-medium mb-6">
             <span>🇮🇳</span>
-            <span>30+ Cities Across India</span>
+            <span>Across India</span>
           </div>
 
           <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-white leading-tight mb-6">
@@ -240,7 +240,7 @@ export default function LocationsIndexPage() {
 
           <p className="text-lg sm:text-xl text-gray-300 max-w-2xl mx-auto mb-6 leading-relaxed">
             KVL Track is India&apos;s family safety platform — real-time GPS
-            tracking, one-tap SOS, and smart geofencing trusted by 50,000+
+            tracking, one-tap SOS, and smart geofencing built for
             families across the country.
           </p>
           <p className="text-base text-gray-400 max-w-xl mx-auto mb-10">
@@ -274,9 +274,7 @@ export default function LocationsIndexPage() {
         <div className="max-w-6xl mx-auto">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
             {[
-              { value: '50,000+', label: 'Families Protected' },
               { value: '30+', label: 'Cities Covered' },
-              { value: '4.8★', label: 'App Store Rating' },
               { value: '99.9%', label: 'Uptime Reliability' },
             ].map((stat) => (
               <div key={stat.label} className="flex flex-col items-center gap-1">

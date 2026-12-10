@@ -100,7 +100,7 @@ const SECTIONS = [
     content: "We implement industry-standard technical and organizational security measures to protect your information against unauthorized access, disclosure, alteration, and destruction. Our security program includes the following safeguards.",
     bullets: [
       "Encryption in Transit: all data transmitted between the app and our servers is protected using TLS 1.3",
-      "Encryption at Rest: stored data is encrypted using AES-256 encryption on all production systems",
+      "Encryption in Transit: all data travels between your phone and our servers over HTTPS (TLS)",
       "Access Controls: strict role-based access controls limit internal access to personal data on a need-to-know basis",
       "Regular Audits: we conduct periodic security assessments and penetration testing of our infrastructure",
       "Incident Response: a formal incident response plan is in place to detect, contain, and notify affected users of any data breach",
@@ -238,7 +238,7 @@ export default function PrivacyPage() {
             </div>
             <div className="flex items-center gap-2">
               <Shield className="w-4 h-4" />
-              <span>AES-256 encryption at rest</span>
+              <span>HTTPS encryption in transit</span>
             </div>
           </div>
         </div>

@@ -149,7 +149,6 @@ export default function TeenDriverMonitoringPage() {
                   {[
                     { val: '1.2M+', label: 'Teen Drivers Monitored' },
                     { val: '34%', label: 'Fewer Speeding Incidents' },
-                    { val: '4.8★', label: 'Parent Rating' },
                   ].map(s => (
                     <div key={s.label}>
                       <div style={{ fontSize: '1.5rem', fontWeight: 800, color: 'var(--gold)', fontFamily: "'Plus Jakarta Sans', sans-serif" }}>{s.val}</div>

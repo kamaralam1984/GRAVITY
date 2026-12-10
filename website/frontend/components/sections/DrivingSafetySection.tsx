@@ -302,8 +302,8 @@ export default function DrivingSafetySection() {
               <Shield size={18} style={{ color: '#3B82F6' }} />
             </div>
             <div>
-              <p style={{ fontSize: 15, fontWeight: 700, color: '#F1EDE4' }}>Protecting 500,000+ Drivers</p>
-              <p style={{ fontSize: 13, color: 'rgba(255,255,255,0.45)' }}>Across 18 cities in India</p>
+              <p style={{ fontSize: 15, fontWeight: 700, color: '#F1EDE4' }}>Safer driving for your family</p>
+              <p style={{ fontSize: 13, color: 'rgba(255,255,255,0.45)' }}>Speed, braking and phone-use alerts</p>
             </div>
           </div>
           <Link href="/driving-safety" style={{

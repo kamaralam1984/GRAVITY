@@ -207,7 +207,7 @@ export default function ForgotPasswordPage() {
           textAlign: 'center', marginTop: 20,
           color: 'rgba(255,255,255,0.15)', fontSize: 12, letterSpacing: '1.5px', textTransform: 'uppercase',
         }}>
-          Secured by end-to-end encryption
+          Secured with HTTPS encryption
         </p>
       </motion.div>
 

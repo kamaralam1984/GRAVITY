@@ -1,4 +1,4 @@
-const BASE_URL = 'https://gravity.kvlbusinesssolutions.com'
+const BASE_URL = 'https://kvltrack.kvlbusinesssolutions.com'
 
 /* ── Organization ─────────────────────────────────────────────────────────── */
 export function buildOrganizationSchema() {
@@ -17,7 +17,7 @@ export function buildOrganizationSchema() {
     },
     foundingDate: '2022',
     description:
-      "KVL Business Solutions Technologies Pvt Ltd builds KVL Track — India's family safety operating system. Real-time location sharing, SOS alerts, geofencing, elderly care, and AI insights for 50,000+ families.",
+      "KVL Business Solutions Technologies Pvt Ltd builds KVL Track — India's family safety operating system. Real-time location sharing, SOS alerts, geofencing, elderly care, and AI insights for families.",
     slogan: 'What Pulls You Together',
     address: {
       '@type': 'PostalAddress',
@@ -120,13 +120,6 @@ export function buildSoftwareApplicationSchema() {
         billingDuration: 'P1M',
       },
     ],
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: '4.8',
-      reviewCount: '12450',
-      bestRating: '5',
-      worstRating: '1',
-    },
     author: {
       '@id': `${BASE_URL}/#organization`,
     },
@@ -267,12 +260,6 @@ export function buildProductSchema(plan: {
       seller: {
         '@id': `${BASE_URL}/#organization`,
       },
-    },
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: '4.8',
-      reviewCount: '12450',
-      bestRating: '5',
     },
   }
 }

@@ -1203,7 +1203,7 @@ export default function LoginPage() {
             textTransform: 'uppercase',
           }}
         >
-          Secured by end-to-end encryption
+          Secured with HTTPS encryption
         </motion.p>
       </motion.div>
     </div>

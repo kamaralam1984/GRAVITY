@@ -11,7 +11,7 @@ Key product facts:
 - Care plan ($7.99/mo): everything + fall detection, routine monitoring, wellness check-ins, caregiver mode
 - Bundle ($9.99/mo): complete access — best value for families with elderly members
 - Available on iOS and Android
-- Works in 50+ countries; regional pricing for Kenya (KES), India (INR), UAE (AED), UK (GBP)
+- Works anywhere with GPS and mobile data; prices are in INR
 - Privacy-first: consent required, privacy hours, transparent sharing
 - SOS: hold 3 seconds, broadcasts live location every 5 seconds to all circle members + SMS to emergency contacts
 - Elderly care: fall detection via accelerometer, daily wellness check-in (Good/Okay/Need Help), medication reminders

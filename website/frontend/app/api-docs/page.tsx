@@ -171,7 +171,7 @@ const API_CATEGORIES = [
   },
 ];
 
-const AUTH_EXAMPLE = `curl -X POST https://api.gravity.kvlbusinesssolutions.com/auth/login \\
+const AUTH_EXAMPLE = `curl -X POST https://api.kvltrack.kvlbusinesssolutions.com/auth/login \\
   -H "Content-Type: application/json" \\
   -d '{"email": "user@example.com", "password": "your_password"}'`;
 
@@ -186,7 +186,7 @@ const AUTH_RESPONSE = `{
   }
 }`;
 
-const LOCATION_EXAMPLE = `curl -X POST https://api.gravity.kvlbusinesssolutions.com/location/update \\
+const LOCATION_EXAMPLE = `curl -X POST https://api.kvltrack.kvlbusinesssolutions.com/location/update \\
   -H "Authorization: Bearer YOUR_JWT_TOKEN" \\
   -H "Content-Type: application/json" \\
   -d '{
@@ -283,7 +283,7 @@ export default function ApiDocsPage() {
             <motion.div variants={fadeUp} style={{ marginBottom: 40 }}>
               <h2 style={{ fontSize: 32, fontWeight: 800, color: 'var(--text-primary)', fontFamily: "'Plus Jakarta Sans', sans-serif", marginBottom: 8 }}>API Reference</h2>
               <p style={{ fontSize: 15, color: 'var(--text-secondary)', fontFamily: "'Inter', sans-serif" }}>
-                Base URL: <code style={{ background: 'var(--bg-surface)', padding: '2px 8px', borderRadius: 6, fontSize: 13, fontFamily: "'JetBrains Mono', monospace", color: '#4B80F0' }}>https://api.gravity.kvlbusinesssolutions.com</code>
+                Base URL: <code style={{ background: 'var(--bg-surface)', padding: '2px 8px', borderRadius: 6, fontSize: 13, fontFamily: "'JetBrains Mono', monospace", color: '#4B80F0' }}>https://api.kvltrack.kvlbusinesssolutions.com</code>
               </p>
             </motion.div>
             <div style={{ display: 'grid', gridTemplateColumns: '220px 1fr', gap: 32 }}>
