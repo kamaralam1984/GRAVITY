@@ -51,3 +51,6 @@ npm-debug.log*
 
 # Claude Code worktrees (temporary agent workspaces)
 .claude/worktrees/
+
+# Local Claude Code files (deploy skill etc.) - never pushed
+.claude/
