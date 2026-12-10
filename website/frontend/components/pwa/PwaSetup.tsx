@@ -89,7 +89,7 @@ export default function PwaSetup() {
       aria-label="Install KVL Track"
       style={{
         position: 'fixed', left: 12, right: 12, zIndex: 9998,
-        bottom: 'calc(96px + env(safe-area-inset-bottom))',   // above the dashboards' bottom tab bar + SOS button
+        top: 'calc(72px + env(safe-area-inset-top))',   // under the header: never covers the SOS button or the bottom tab bar
         maxWidth: 460, margin: '0 auto',
         display: 'flex', alignItems: 'center', gap: 12, padding: '12px 14px',
         borderRadius: 16, background: 'rgba(17,20,28,0.97)', color: '#F5F1E8',
