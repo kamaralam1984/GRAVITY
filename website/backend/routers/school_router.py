@@ -4,6 +4,8 @@ from sqlalchemy.orm import Session
 from pydantic import BaseModel
 from typing import Optional, List
 from database import get_db
+from auth import require_token
+from access import assert_user_access, assert_family_access
 import models
 from auth import get_current_user
 from datetime import datetime
@@ -41,7 +43,8 @@ class PeriodUpdate(BaseModel):
 # ── School Info ───────────────────────────────────────────────────────────────
 
 @router.get("/info/{user_id}")
-def get_school_info(user_id: int, db: Session = Depends(get_db)):
+def get_school_info(user_id: int, db: Session = Depends(get_db), caller=Depends(require_token)):
+    assert_user_access(caller, user_id, db)
     info = db.query(models.SchoolInfo).filter(models.SchoolInfo.user_id == user_id).first()
     if not info:
         return {"user_id": user_id, "school_name": None, "class_name": None, "section": None, "bus_number": None, "bus_driver": None}
@@ -88,8 +91,9 @@ def _now_status(time_str: str, day_of_week: int) -> str:
         return "upcoming"
 
 @router.get("/schedule/{user_id}")
-def get_schedule(user_id: int, day: Optional[int] = None, db: Session = Depends(get_db)):
+def get_schedule(user_id: int, day: Optional[int] = None, db: Session = Depends(get_db), caller=Depends(require_token)):
     """Get schedule. day=0-6 (Mon-Sun). If omitted, returns today's schedule."""
+    assert_user_access(caller, user_id, db)
     if day is None:
         day = datetime.now().weekday()
     periods = db.query(models.SchoolPeriod).filter(
@@ -108,8 +112,9 @@ def get_schedule(user_id: int, day: Optional[int] = None, db: Session = Depends(
     ]
 
 @router.get("/schedule/{user_id}/week")
-def get_week_schedule(user_id: int, db: Session = Depends(get_db)):
+def get_week_schedule(user_id: int, db: Session = Depends(get_db), caller=Depends(require_token)):
     """Get full week schedule grouped by day."""
+    assert_user_access(caller, user_id, db)
     periods = db.query(models.SchoolPeriod).filter(
         models.SchoolPeriod.user_id == user_id,
     ).order_by(models.SchoolPeriod.day_of_week, models.SchoolPeriod.period_order).all()
@@ -172,7 +177,8 @@ def delete_period(period_id: int, user: models.User = Depends(get_current_user),
     return {"message": "Deleted"}
 
 @router.delete("/schedule/{user_id}/day/{day}")
-def clear_day(user_id: int, day: int, user: models.User = Depends(get_current_user), db: Session = Depends(get_db)):
+def clear_day(user_id: int, day: int, user: models.User = Depends(get_current_user), db: Session = Depends(get_db), caller=Depends(require_token)):
+    assert_user_access(caller, user_id, db)
     if user.id != user_id:
         raise HTTPException(status_code=403, detail="Not authorized")
     db.query(models.SchoolPeriod).filter(

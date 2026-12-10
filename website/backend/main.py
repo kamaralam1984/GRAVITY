@@ -44,6 +44,10 @@ app = FastAPI(
     title="KVL Track API",
     description="Family safety platform - full backend",
     version="2.0.0",
+    # Interactive API docs are off in production (they map every endpoint for attackers). ENABLE_API_DOCS=1 turns them on.
+    docs_url="/docs" if os.getenv("ENABLE_API_DOCS") == "1" else None,
+    redoc_url="/redoc" if os.getenv("ENABLE_API_DOCS") == "1" else None,
+    openapi_url="/openapi.json" if os.getenv("ENABLE_API_DOCS") == "1" else None,
 )
 
 limiter = Limiter(key_func=get_remote_address)

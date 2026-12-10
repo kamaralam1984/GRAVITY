@@ -14,7 +14,7 @@ services:
     environment:
       DATABASE_URL: sqlite:////app/data/gravity.db
       UPLOAD_DIR: /app/data/uploads
-      SECRET_KEY: ${SECRET_KEY:-gravity-super-secret-key-trackalways-2025-change-in-production}
+      SECRET_KEY: ${SECRET_KEY:?SECRET_KEY must be set in .env - generate a long random value}
       ALGORITHM: HS256
       ACCESS_TOKEN_EXPIRE_MINUTES: 10080
       ALLOWED_ORIGINS: http://localhost:3020,http://localhost:3000,http://frontend:3020

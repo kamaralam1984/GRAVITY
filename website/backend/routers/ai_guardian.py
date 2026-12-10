@@ -14,6 +14,8 @@ from sqlalchemy.orm import Session
 from sqlalchemy import desc, func
 
 from database import get_db
+from auth import require_token
+from access import assert_user_access, assert_family_access
 import models
 from routers.ai_provider import call_ai
 
@@ -185,13 +187,14 @@ async def _call_ai(system_prompt: str, user_message: str, max_tokens: int = 600)
     response_model=SafetyScoresResponse,
     summary="Get real-time safety scores for a family",
 )
-async def get_safety_scores(family_id: int, db: Session = Depends(get_db)):
+async def get_safety_scores(family_id: int, db: Session = Depends(get_db), caller=Depends(require_token)):
     """
     Returns predictive safety scores for every monitored category of the family,
     calculated from real DB activity in the last 24 hours.
 
     TODO: Authenticate caller — verify caller belongs to the requested family.
     """
+    assert_family_access(caller, family_id, db)
     if family_id <= 0:
         raise HTTPException(status_code=422, detail="family_id must be a positive integer")
 
@@ -380,13 +383,14 @@ async def get_safety_scores(family_id: int, db: Session = Depends(get_db)):
     response_model=DailyReportResponse,
     summary="Get today's AI-generated family safety report",
 )
-async def get_daily_report(family_id: int, db: Session = Depends(get_db)):
+async def get_daily_report(family_id: int, db: Session = Depends(get_db), caller=Depends(require_token)):
     """
     Returns the AI-generated daily safety report for a family including a
     complete timeline of real events and personalised recommendations.
 
     TODO: Authenticate caller — verify caller belongs to the requested family.
     """
+    assert_family_access(caller, family_id, db)
     if family_id <= 0:
         raise HTTPException(status_code=422, detail="family_id must be a positive integer")
 
@@ -571,13 +575,14 @@ async def get_daily_report(family_id: int, db: Session = Depends(get_db)):
     response_model=InsightsResponse,
     summary="Get AI-generated real-time insights for a family",
 )
-async def get_insights(family_id: int, db: Session = Depends(get_db)):
+async def get_insights(family_id: int, db: Session = Depends(get_db), caller=Depends(require_token)):
     """
     Returns a list of AI-generated insights for the family, ranked by priority.
     Each insight is derived from real DB data in the last 24 hours.
 
     TODO: Authenticate caller — verify caller belongs to the requested family.
     """
+    assert_family_access(caller, family_id, db)
     if family_id <= 0:
         raise HTTPException(status_code=422, detail="family_id must be a positive integer")
 
@@ -763,7 +768,7 @@ async def get_insights(family_id: int, db: Session = Depends(get_db)):
     response_model=AskResponse,
     summary="Ask AI Guardian a natural-language safety question",
 )
-async def ask_ai_guardian(body: AskRequest, db: Session = Depends(get_db)):
+async def ask_ai_guardian(body: AskRequest, db: Session = Depends(get_db), caller=Depends(require_token)):
     """
     Accepts a natural-language query and returns an AI-powered response using
     real family context from the database. Powered by Groq llama-3.3-70b-versatile.
@@ -772,6 +777,7 @@ async def ask_ai_guardian(body: AskRequest, db: Session = Depends(get_db)):
 
     TODO: Authenticate caller — verify caller belongs to the requested family.
     """
+    assert_family_access(caller, body.family_id, db)
     if not body.query.strip():
         raise HTTPException(status_code=422, detail="query must not be empty")
 
@@ -964,13 +970,14 @@ Health records (today):
     response_model=RiskPredictionsResponse,
     summary="Get AI risk predictions for a specific user",
 )
-async def get_risk_predictions(user_id: int, db: Session = Depends(get_db)):
+async def get_risk_predictions(user_id: int, db: Session = Depends(get_db), caller=Depends(require_token)):
     """
     Returns risk predictions for a specific user based on 14-day pattern analysis
     of real driving events, health records, and SOS history.
 
     TODO: Authenticate caller — verify the user belongs to the caller's family.
     """
+    assert_user_access(caller, user_id, db)
     if user_id <= 0:
         raise HTTPException(status_code=422, detail="user_id must be a positive integer")
 

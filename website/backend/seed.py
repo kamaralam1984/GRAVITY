@@ -1,3 +1,4 @@
+import os
 """Seed database with realistic Indian mock data. Run: python seed.py"""
 import sys, os, random
 from datetime import datetime, timedelta
@@ -21,7 +22,7 @@ print("Seeding database...")
 # ── Admin user ──────────────────────────────────────────────────────────
 admin = models.AdminUser(
     email="kamaralamjdu@gmail.com",
-    password_hash=get_password_hash("K12345678"),
+    password_hash=get_password_hash(os.environ.get("SEED_ADMIN_PASSWORD", "local-dev-only")),
     name="Kamar Alam",
     role="super_admin",
 )
@@ -179,5 +180,5 @@ db.commit()
 
 db.close()
 print("Database seeded successfully!")
-print("Admin: kamaralamjdu@gmail.com / K12345678")
+print("Admin: kamaralamjdu@gmail.com / $SEED_ADMIN_PASSWORD (default: local-dev-only)")
 print("Users: priya.sharma@gmail.com / Password@123")

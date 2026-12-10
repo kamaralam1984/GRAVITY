@@ -4,6 +4,8 @@ from sqlalchemy import desc, func
 from pydantic import BaseModel
 from typing import Optional, List
 from database import get_db
+from auth import require_token
+from access import assert_user_access, assert_family_access
 import models
 from auth import get_current_user
 from datetime import datetime, timedelta
@@ -39,7 +41,8 @@ def save_health_record(data: HealthRecordCreate, user: models.User = Depends(get
     return {"message": "Saved"}
 
 @router.get("/records/{user_id}")
-def get_health_records(user_id: int, limit: int = 30, db: Session = Depends(get_db)):
+def get_health_records(user_id: int, limit: int = 30, db: Session = Depends(get_db), caller=Depends(require_token)):
+    assert_user_access(caller, user_id, db)
     records = db.query(models.HealthRecord).filter(models.HealthRecord.user_id == user_id).order_by(desc(models.HealthRecord.date)).limit(limit).all()
     return [{"date": r.date, "steps": r.steps, "sleep_hours": r.sleep_hours, "heart_rate": r.heart_rate, "calories": r.calories, "water_ml": r.water_ml, "active_minutes": r.active_minutes} for r in records]
 
@@ -51,12 +54,14 @@ def add_medication(data: MedReminderCreate, user: models.User = Depends(get_curr
     return {"message": "Medication reminder added"}
 
 @router.get("/medications/{user_id}")
-def get_medications(user_id: int, db: Session = Depends(get_db)):
+def get_medications(user_id: int, db: Session = Depends(get_db), caller=Depends(require_token)):
+    assert_user_access(caller, user_id, db)
     meds = db.query(models.MedicationReminder).filter(models.MedicationReminder.user_id == user_id, models.MedicationReminder.is_active == True).all()
     return [{"id": m.id, "name": m.medication_name, "dosage": m.dosage, "times": m.times} for m in meds]
 
 @router.get("/today/{user_id}")
-def get_today_record(user_id: int, db: Session = Depends(get_db)):
+def get_today_record(user_id: int, db: Session = Depends(get_db), caller=Depends(require_token)):
+    assert_user_access(caller, user_id, db)
     today = datetime.utcnow().date().isoformat()
     record = db.query(models.HealthRecord).filter(
         models.HealthRecord.user_id == user_id,
@@ -67,8 +72,9 @@ def get_today_record(user_id: int, db: Session = Depends(get_db)):
     return {"date": record.date, "steps": record.steps, "sleep_hours": record.sleep_hours, "heart_rate": record.heart_rate, "calories": record.calories, "water_ml": record.water_ml, "active_minutes": record.active_minutes, "exists": True}
 
 @router.get("/weekly/{user_id}")
-def get_weekly_steps(user_id: int, db: Session = Depends(get_db)):
+def get_weekly_steps(user_id: int, db: Session = Depends(get_db), caller=Depends(require_token)):
     """Return steps for each of the last 7 days (Mon-Sun order)."""
+    assert_user_access(caller, user_id, db)
     today = datetime.utcnow().date()
     result = {}
     for i in range(6, -1, -1):

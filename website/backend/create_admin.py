@@ -11,7 +11,9 @@ Base.metadata.create_all(bind=engine)
 db = SessionLocal()
 
 EMAIL = "kamaralamjdu@gmail.com"
-PASSWORD = "K12345678"
+PASSWORD = os.environ.get("ADMIN_PASSWORD", "")
+if len(PASSWORD) < 8:
+    sys.exit("Set ADMIN_PASSWORD (8+ chars), e.g.  ADMIN_PASSWORD='...' python3 create_admin.py")
 NAME = "Kamar Alam"
 
 existing = db.query(models.AdminUser).filter(models.AdminUser.email == EMAIL).first()
@@ -35,5 +37,5 @@ else:
 db.close()
 print(f"\nLogin credentials:")
 print(f"  Email:    {EMAIL}")
-print(f"  Password: {PASSWORD}")
+print("  Password: (the ADMIN_PASSWORD you set)")
 print(f"  URL:      /login  →  then go to /super-admin")

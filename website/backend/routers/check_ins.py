@@ -4,6 +4,8 @@ from sqlalchemy import desc, func
 from pydantic import BaseModel
 from typing import Optional
 from database import get_db
+from auth import require_token
+from access import assert_user_access, assert_family_access
 import models
 from auth import get_current_user
 from datetime import datetime
@@ -42,7 +44,8 @@ def complete_check_in(check_in_id: int, data: CheckInComplete, user: models.User
     return {"message": "Check-in completed"}
 
 @router.get("/family/{family_id}")
-def get_family_check_ins(family_id: int, limit: int = 50, db: Session = Depends(get_db)):
+def get_family_check_ins(family_id: int, limit: int = 50, db: Session = Depends(get_db), caller=Depends(require_token)):
+    assert_family_access(caller, family_id, db)
     events = db.query(models.CheckInEvent).filter(models.CheckInEvent.family_id == family_id).order_by(desc(models.CheckInEvent.scheduled_at)).limit(limit).all()
     result = []
     for e in events:

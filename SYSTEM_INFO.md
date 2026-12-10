@@ -1131,7 +1131,7 @@ npm run dev
 **`backend/.env`**
 ```
 DATABASE_URL=sqlite:///./gravity.db
-SECRET_KEY=gravity-super-secret-key-trackalways-2025-change-in-production
+SECRET_KEY=<long random value, never commit it>
 ALGORITHM=HS256
 ACCESS_TOKEN_EXPIRE_MINUTES=10080
 ALLOWED_ORIGINS=http://localhost:3020,http://localhost:3000
@@ -1144,7 +1144,7 @@ NEXT_PUBLIC_API_URL=http://localhost:8000
 NEXT_PUBLIC_APP_URL=http://localhost:3000
 NEXT_PUBLIC_WS_URL=ws://localhost:8000
 INTERNAL_API_URL=http://127.0.0.1:8000       ← IMPORTANT: used by next.config.js rewrites
-NEXT_PUBLIC_RAZORPAY_KEY_ID=rzp_test_tXD8cP6NSHvKbR
+NEXT_PUBLIC_RAZORPAY_KEY_ID=rzp_test_xxxxxxxxxxxx
 ```
 
 > **Note:** `INTERNAL_API_URL` must be set. The `next.config.js` rewrites default to `INTERNAL_API_URL || 'http://127.0.0.1:8001'`. On VPS it should be `http://127.0.0.1:8001`.
@@ -1221,10 +1221,10 @@ This means frontend fetches `/families/my` and it proxies to backend automatical
 
 | Role | Email | Password | Dashboard |
 |---|---|---|---|
-| `user` | priya.sharma@gmail.com | Password@123 | `/dashboard` |
+| `user` | priya.sharma@gmail.com | <seed password, see seed.py> | `/dashboard` |
 | `moderator` | *(set manually in DB)* | *(set manually)* | `/moderator` |
-| `admin` | kamaralamjdu@gmail.com | K12345678 | `/admin` |
-| `super_admin` | kamaralamjdu@gmail.com | K12345678 | `/super-admin` |
+| `admin` | kamaralamjdu@gmail.com | <set locally> | `/admin` |
+| `super_admin` | kamaralamjdu@gmail.com | <set locally> | `/super-admin` |
 
 > Admin/Super Admin credentials are in the `admin_users` table. User/Moderator credentials are in the `users` table (with `role` field).
 
@@ -1232,7 +1232,7 @@ This means frontend fetches `/families/my` and it proxies to backend automatical
 | Field | Value |
 |---|---|
 | **Email** | kamaralamjdu@gmail.com |
-| **Password** | K12345678 |
+| **Password** | <set locally> |
 | **Role** | super_admin |
 | **Login URL (prod)** | https://kvltrack.kvlbusinesssolutions.com/admin/login |
 | **Login URL (local)** | http://localhost:3000/admin/login |
@@ -1240,10 +1240,10 @@ This means frontend fetches `/families/my` and it proxies to backend automatical
 ### Test User Credentials (seeded in `users` table)
 | Name | Email | Password | Role |
 |---|---|---|---|
-| Priya Sharma | priya.sharma@gmail.com | Password@123 | user |
-| Rahul Sharma | rahul.sharma@gmail.com | Password@123 | user |
-| Rajesh Mehta | rajesh.mehta@gmail.com | Password@123 | user |
-| Arjun Iyer | arjun.iyer@gmail.com | Password@123 | user |
+| Priya Sharma | priya.sharma@gmail.com | <seed password, see seed.py> | user |
+| Rahul Sharma | rahul.sharma@gmail.com | <seed password, see seed.py> | user |
+| Rajesh Mehta | rajesh.mehta@gmail.com | <seed password, see seed.py> | user |
+| Arjun Iyer | arjun.iyer@gmail.com | <seed password, see seed.py> | user |
 
 ---
 
@@ -1307,8 +1307,8 @@ API:           http://localhost:8000
 API DOCS:      http://localhost:8000/docs
 
 ─── CREDENTIALS ──────────────────────────────────────────────────
-User:     priya.sharma@gmail.com / Password@123
-Admin:    kamaralamjdu@gmail.com / K12345678
+User:     priya.sharma@gmail.com / <seed password, see seed.py>
+Admin:    kamaralamjdu@gmail.com / <set locally>
 
 ─── DEPLOY TO VPS ────────────────────────────────────────────────
 # Frontend only:
@@ -1335,7 +1335,7 @@ sqlite3 gravity.db "ALTER TABLE users ADD COLUMN role VARCHAR DEFAULT 'user';"
 curl http://localhost:8000/
 curl -X POST http://localhost:8000/auth/login/unified \
   -H "Content-Type: application/json" \
-  -d '{"email":"priya.sharma@gmail.com","password":"Password@123"}'
+  -d '{"email":"priya.sharma@gmail.com","password":"<seed password, see seed.py>"}'
 
 ─── INVITE CODE ──────────────────────────────────────────────────
 Format: 6-char uppercase alphanumeric (e.g. A4BX2K)

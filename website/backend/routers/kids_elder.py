@@ -14,6 +14,8 @@ from sqlalchemy.orm import Session
 from sqlalchemy import desc
 
 from database import get_db
+from auth import require_token
+from access import assert_user_access, assert_family_access
 import models
 
 router = APIRouter(tags=["Kids & Elder"])
@@ -210,9 +212,10 @@ class MedicationTakenResponse(BaseModel):
 )
 async def get_child_safety_score(
     child_id: str,
-    db: Session = Depends(get_db),
+    db: Session = Depends(get_db), caller=Depends(require_token),
 ) -> SafetyScoreResponse:
     """Calculate child safety score from real DB data."""
+    assert_user_access(caller, child_id, db)
     try:
         uid = int(child_id)
     except ValueError:
@@ -280,9 +283,10 @@ async def get_child_safety_score(
 )
 async def get_school_status(
     child_id: str,
-    db: Session = Depends(get_db),
+    db: Session = Depends(get_db), caller=Depends(require_token),
 ) -> SchoolStatusResponse:
     """Determine school status from real location and journey data."""
+    assert_user_access(caller, child_id, db)
     try:
         uid = int(child_id)
     except ValueError:
@@ -446,9 +450,10 @@ async def authorize_pickup(payload: AuthorizePickupRequest = Body(...)) -> Autho
 )
 async def get_elder_health_metrics(
     user_id: str,
-    db: Session = Depends(get_db),
+    db: Session = Depends(get_db), caller=Depends(require_token),
 ) -> HealthMetricsResponse:
     """Return elder health metrics from real DB data."""
+    assert_user_access(caller, user_id, db)
     try:
         uid = int(user_id)
     except ValueError:
@@ -544,9 +549,10 @@ async def get_elder_health_metrics(
 )
 async def get_fall_alerts(
     user_id: str,
-    db: Session = Depends(get_db),
+    db: Session = Depends(get_db), caller=Depends(require_token),
 ) -> FallAlertsResponse:
     """Return fall alerts from real SOS alert data."""
+    assert_user_access(caller, user_id, db)
     try:
         uid = int(user_id)
     except ValueError:
@@ -612,9 +618,10 @@ async def get_fall_alerts(
 )
 async def get_medication_schedule(
     user_id: str,
-    db: Session = Depends(get_db),
+    db: Session = Depends(get_db), caller=Depends(require_token),
 ) -> MedicationScheduleResponse:
     """Return today's medication schedule from real DB data."""
+    assert_user_access(caller, user_id, db)
     try:
         uid = int(user_id)
     except ValueError:
