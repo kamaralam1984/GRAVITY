@@ -554,7 +554,7 @@ export function SchoolSection({ userId }: { userId?: number }) {
 
 // ─── HealthSection ─────────────────────────────────────────────────────────────
 
-const WEEKLY_STEPS = [6200, 8100, 7400, 9800, 5600, 8234, 0];
+const WEEKLY_STEPS = [0, 0, 0, 0, 0, 0, 0];   // real steps come from /health/weekly
 const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
 function ActivityRings({ steps, goalSteps, calories, goalCalories, activeMin, goalActiveMin }: {
@@ -1280,20 +1280,15 @@ interface Badge {
 }
 
 const BADGES: Badge[] = [
-  { icon: <Star size={22} />,        name: 'Safe Guardian',   desc: '7 safe days',     color: '#F59E0B', unlocked: true  },
-  { icon: <Activity size={22} />,    name: 'Step Master',     desc: '100K steps',      color: '#3B82F6', unlocked: true  },
-  { icon: <Book size={22} />,        name: 'Attendance Star', desc: 'Full attendance', color: '#10B981', unlocked: true  },
+  { icon: <Star size={22} />,        name: 'Safe Guardian',   desc: '7 safe days',     color: '#F59E0B', unlocked: false },
+  { icon: <Activity size={22} />,    name: 'Step Master',     desc: '100K steps',      color: '#3B82F6', unlocked: false },
+  { icon: <Book size={22} />,        name: 'Attendance Star', desc: 'Full attendance', color: '#10B981', unlocked: false },
   { icon: <Sun size={22} />,         name: 'Early Bird',      desc: 'On time 7 days',  color: '#F97316', unlocked: false },
   { icon: <Zap size={22} />,         name: 'SOS Hero',        desc: 'Used SOS safely', color: '#EF4444', unlocked: false },
   { icon: <Heart size={22} />,       name: 'Family First',    desc: 'Daily check-in',  color: '#EC4899', unlocked: false },
 ];
 
-const LEADERBOARD = [
-  { name: 'You',    steps: 8234,  color: GOLD,      rank: 1 },
-  { name: 'Dad',    steps: 7680,  color: '#8B5CF6', rank: 2 },
-  { name: 'Mom',    steps: 6210,  color: '#3B82F6', rank: 3 },
-  { name: 'Sister', steps: 5400,  color: '#10B981', rank: 4 },
-];
+const LEADERBOARD: { name: string; steps: number; color: string; rank: number }[] = [];   // no demo relatives
 
 export function AchievementsSection() {
   const [hoveredBadge, setHoveredBadge] = useState<number | null>(null);
@@ -1425,6 +1420,7 @@ export function AchievementsSection() {
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+          {LEADERBOARD.length === 0 && (<div style={{ fontSize: '12.5px', color: 'rgba(255,255,255,0.55)' }}>Family step totals will show here once family members log their steps.</div>)}
           {LEADERBOARD.map((entry, i) => (
             <motion.div
               key={i}
@@ -1531,7 +1527,7 @@ const AI_WELCOME: Message = {
 export function ChatSection({ familyId, userId, userName }: {
   familyId?: number; userId?: number; userName?: string;
 }) {
-  const [messages, setMessages] = useState<Message[]>(INITIAL_MESSAGES);
+  const [messages, setMessages] = useState<Message[]>([]);   // real family chat only
   const [inputText, setInputText] = useState('');
   const [aiBuddyMode, setAiBuddyMode] = useState(false);
   const [aiLoading, setAiLoading] = useState(false);
@@ -1672,7 +1668,7 @@ export function ChatSection({ familyId, userId, userName }: {
             const next = !aiBuddyMode;
             setAiBuddyMode(next);
             setAiHistory([]);
-            setMessages(next ? [{ ...AI_WELCOME, time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) }] : INITIAL_MESSAGES);
+            setMessages(next ? [{ ...AI_WELCOME, time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) }] : []);
           }}
           style={{
             padding: '7px 13px', borderRadius: '20px', border: `1px solid ${aiBuddyMode ? 'rgba(139,92,246,0.5)' : 'rgba(139,92,246,0.25)'}`,

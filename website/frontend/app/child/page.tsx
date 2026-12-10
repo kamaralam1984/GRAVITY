@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect, useRef } from 'react'
+import { useUnreadNotifications } from '@/lib/useUnreadNotifications'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
   Home,
@@ -125,7 +126,7 @@ export default function ChildPage() {
   const tabTimeRef = useRef<number>(Date.now())
   const lastTabRef = useRef<string>('home')
   const [drawerOpen, setDrawerOpen] = useState(false)
-  const [notifCount] = useState(3)
+  const notifCount = useUnreadNotifications()
   const [prevTab, setPrevTab] = useState<Tab>('home')
   const [authUser, setAuthUser] = useState<AuthUser | null>(null)
   const [battery, setBattery] = useState<number>(0)

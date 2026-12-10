@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect, useRef } from 'react'
+import { useUnreadNotifications } from '@/lib/useUnreadNotifications'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
   Home,
@@ -45,7 +46,7 @@ type Tab = 'dashboard' | 'map' | 'alerts' | 'children' | 'elderly' | 'driving' |
 const BOTTOM_TABS = [
   { id: 'dashboard' as Tab, icon: Home, label: 'Home' },
   { id: 'map' as Tab, icon: Map, label: 'Map' },
-  { id: 'alerts' as Tab, icon: Bell, label: 'Safety', badge: 3 },
+  { id: 'alerts' as Tab, icon: Bell, label: 'Safety' },
   { id: 'children' as Tab, icon: Users, label: 'Monitor' },
   { id: 'more', icon: Menu, label: 'More' },
 ] as const
@@ -81,7 +82,7 @@ export default function ParentPage() {
   const [activeTab, setActiveTab] = useState<Tab>('dashboard')
   const [drawerOpen, setDrawerOpen] = useState(false)
   const [profileOpen, setProfileOpen] = useState(false)
-  const [unreadCount] = useState(3)
+  const unreadCount = useUnreadNotifications()
   const [authUser, setAuthUser] = useState<AuthUser | null>(null)
   const [isDark, setIsDark] = useState(true)
   const [profileImg, setProfileImg] = useState<string | null>(null)
@@ -443,13 +444,13 @@ export default function ParentPage() {
         {BOTTOM_TABS.map((tab) => {
           const active = isBottomActive(tab.id)
           const Icon = tab.icon
-          const hasBadge = 'badge' in tab && tab.badge && tab.badge > 0
+          const hasBadge = tab.id === 'alerts' && unreadCount > 0
           return (
             <motion.button key={tab.id} whileTap={{ scale: 0.86 }} onClick={() => handleBottomTab(tab.id)}
               style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 3, background: 'transparent', border: 'none', cursor: 'pointer', padding: '8px 0 10px', position: 'relative' }}>
               {hasBadge && (
                 <div style={{ position: 'absolute', top: 6, left: '50%', transform: 'translateX(4px)', width: 15, height: 15, borderRadius: '50%', background: '#EF4444', fontSize: 8, fontWeight: 800, color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', border: `2px solid ${T.badgeBorder}`, zIndex: 1 }}>
-                  {'badge' in tab ? tab.badge : ''}
+                  {unreadCount}
                 </div>
               )}
               {/* Active glow pill */}

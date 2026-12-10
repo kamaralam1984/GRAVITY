@@ -9,6 +9,7 @@ import ThemeToggle from '@/components/ui/ThemeToggle'
 import { LiveOperationsSection, AICopilotSection, PlatformStatusSection, ChildrenSection, ElderlySection, CaregiversSection, UserVerificationSection, EmergencySection, MissingPersonsSection, IncidentReportsSection, RiskMonitoringSection, SafetyScoresSection } from '@/components/super-admin/s1-overview-people-safety'
 import { SchoolManagementSection, SchoolBusTrackingSection, AttendanceSection, PickupVerificationSection, ChildAlertsSection, ChildAnalyticsSection, MedicationSection, FallDetectionSection, WellnessReportsSection, CaregiverConsoleSection, ElderAnalyticsSection } from '@/components/super-admin/s2-child-elder'
 import { DriverScoresSection, SpeedViolationsSection, TeenDrivingSection, RiskDetectionSection, AIDrivingCoachSection, AIGuardianSection, SafetyPredictionsSection, AIReportsSection, AIChatLogsSection, AIModelsSection, AIConfigSection, DrivingEventsSection } from '@/components/super-admin/s3-driving-ai'
+import RealSection, { REAL_SECTIONS } from '@/components/super-admin/RealSection'
 import { EmailCampaignsSection, SMSCampaignsSection, AnnouncementsSection, SmartWatchesSection, GPSTrackersSection, CamerasSection, SmartHomeSection, DeviceHealthSection, InvoicesSection, FinancialReportsSection, WhiteLabelSection, SchoolsEnterpriseSection, HospitalsSection, NGOsSection, EnterpriseAnalyticsSection, FamilyChatSection } from '@/components/super-admin/s4-comms-devices-business-enterprise'
 import { FamilyAnalyticsSection, SafetyAnalyticsSection, DeviceAnalyticsSection, RevenueAnalyticsSection, PredictiveInsightsSection, FeedbackSection, ContactRequestsSection, KnowledgeBaseSection, CustomerSuccessSection, LoginActivitySection, ThreatDetectionSection, PermissionsSection, ComplianceCenterSection, RolesSection, TeamsSection, AccessControlSection, WebhooksSection, IntegrationsSection, SDKAccessSection, APIAnalyticsSection, DBHealthSection, QueueMonitoringSection, ErrorLogsSection, BackupsSection, BrandingSection, SMTPSection, SMSGatewaySection, PushConfigSection, MapsAPISection, AISettingsSection, PlatformConfigSection, DatabaseExplorerSection } from '@/components/super-admin/s5-intelligence-platform'
 import {
@@ -3765,6 +3766,8 @@ export default function SuperAdminPage() {
   }
 
   const renderSection = () => {
+    // Real data only: sections listed in REAL_SECTIONS render from live backend data (no demo figures).
+    if (REAL_SECTIONS[active]) return <RealSection key={active} id={active} />
     switch (active) {
       case 'command': return <CommandCenter />
       case 'users': return <AllUsers />

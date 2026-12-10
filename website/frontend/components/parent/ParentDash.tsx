@@ -425,12 +425,12 @@ export function DashboardSection({ onNavigate }: { onNavigate?: (tab: string) =>
   const [stats, setStats] = useState({
     activeMembers: 0,
     sosAlerts: 0,
-    geofences: 6,
+    geofences: 0,
     devices: 0,
   });
-  const [members, setMembers] = useState<FamilyMember[]>(FAMILY_MEMBERS);
+  const [members, setMembers] = useState<FamilyMember[]>([]);   // real members only (no demo family)
   const [selectedMember, setSelectedMember] = useState<string | null>(null);
-  const [events, setEvents] = useState<ActivityEvent[]>(ACTIVITY_EVENTS);
+  const [events, setEvents] = useState<ActivityEvent[]>([]);   // real activity only
   const [routineAlerts, setRoutineAlerts] = useState<{ member: string; alert: string; severity: string }[]>([]);
   const [inviteCode, setInviteCode] = useState<string>('');
   const [copied, setCopied] = useState(false);

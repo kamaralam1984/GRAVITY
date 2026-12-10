@@ -71,12 +71,7 @@ export function FamilyAnalyticsSection() {
   return (
     <div>
       <SectionHeader icon={Users2} title="Family Analytics" subtitle="Family unit engagement and behavioral analytics" />
-      <StatGrid items={[
-        { label: 'Total Families', value: '892,341', color: '#8B5CF6' },
-        { label: 'Avg Family Size', value: '3.8', color: '#3B82F6' },
-        { label: 'Active This Week', value: '78.4%', color: '#10B981' },
-        { label: 'Families with SOS', value: '0.3%', color: '#EF4444' },
-      ]} />
+      
       <GlassCard style={{ padding: 24 }}>
         <div style={{ fontSize: 14, fontWeight: 700, color: 'var(--text-primary)', marginBottom: 16 }}>Family Engagement by Plan</div>
         <BarList items={[
@@ -94,12 +89,7 @@ export function SafetyAnalyticsSection() {
   return (
     <div>
       <SectionHeader icon={Shield} title="Safety Analytics" subtitle="Platform-wide safety event trends and patterns" />
-      <StatGrid items={[
-        { label: 'SOS Events (30d)', value: '3,821', color: '#EF4444' },
-        { label: 'Avg Response Time', value: '2.4 min', color: '#F59E0B' },
-        { label: 'Resolved Rate', value: '99.1%', color: '#10B981' },
-        { label: 'False Positive Rate', value: '4.2%', color: '#6B7280' },
-      ]} />
+      
       <GlassCard style={{ padding: 24 }}>
         <div style={{ fontSize: 14, fontWeight: 700, color: 'var(--text-primary)', marginBottom: 16 }}>Safety Events by Category</div>
         <BarList items={[
@@ -117,12 +107,7 @@ export function DeviceAnalyticsSection() {
   return (
     <div>
       <SectionHeader icon={Smartphone} title="Device Analytics" subtitle="Device usage patterns and platform distribution" />
-      <StatGrid items={[
-        { label: 'Total Devices', value: '4.2M', color: '#3B82F6' },
-        { label: 'iOS Users', value: '58%', color: '#6B7280' },
-        { label: 'Android Users', value: '41%', color: '#10B981' },
-        { label: 'Avg Session Length', value: '8.4 min', color: '#8B5CF6' },
-      ]} />
+      
       <GlassCard style={{ padding: 24 }}>
         <div style={{ fontSize: 14, fontWeight: 700, color: 'var(--text-primary)', marginBottom: 16 }}>App Version Distribution</div>
         <BarList items={[
@@ -140,12 +125,7 @@ export function RevenueAnalyticsSection() {
   return (
     <div>
       <SectionHeader icon={DollarSign} title="Revenue Analytics" subtitle="Detailed revenue breakdown and growth metrics" />
-      <StatGrid items={[
-        { label: 'MRR', value: '₹48.7L', color: '#10B981' },
-        { label: 'ARR Run Rate', value: '₹5.84Cr', color: '#3B82F6' },
-        { label: 'New MRR (30d)', value: '₹6.2L', color: '#8B5CF6' },
-        { label: 'Churned MRR', value: '₹1.1L', color: '#EF4444' },
-      ]} />
+      
       <GlassCard style={{ padding: 24 }}>
         <div style={{ fontSize: 14, fontWeight: 700, color: 'var(--text-primary)', marginBottom: 16 }}>Revenue Trend (6 months)</div>
         <div style={{ display: 'flex', alignItems: 'flex-end', gap: 8, height: 120 }}>
@@ -173,12 +153,7 @@ export function PredictiveInsightsSection() {
   return (
     <div>
       <SectionHeader icon={Brain} title="Predictive Insights" subtitle="AI-powered predictions and business intelligence" />
-      <StatGrid items={[
-        { label: 'Churn Risk Users', value: '12,840', color: '#EF4444' },
-        { label: 'Upgrade Likely', value: '84,210', color: '#10B981' },
-        { label: 'Model Accuracy', value: '91.4%', color: '#8B5CF6' },
-        { label: 'Predictions/Day', value: '2.8M', color: '#3B82F6' },
-      ]} />
+      
       <GlassCard style={{ padding: 24 }}>
         <div style={{ fontSize: 14, fontWeight: 700, color: 'var(--text-primary)', marginBottom: 16 }}>AI Predictions Summary</div>
         {[
@@ -226,10 +201,7 @@ export function FeedbackSection() {
     <div>
       <SectionHeader icon={MessageSquare} title="User Feedback" subtitle="Collect and analyze user feedback and ratings" />
       <StatGrid items={[
-        { label: 'Avg App Rating', value: '4.7 ★', color: '#F59E0B' },
         { label: 'Feedback This Month', value: feedbackList.length.toString(), color: '#3B82F6' },
-        { label: 'Positive', value: '94.2%', color: '#10B981' },
-        { label: 'Feature Requests', value: '1,284', color: '#8B5CF6' },
       ]} />
       <GlassCard style={{ padding: 24 }}>
         <div style={{ fontSize: 14, fontWeight: 700, color: 'var(--text-primary)', marginBottom: 16 }}>Recent Feedback</div>
@@ -281,7 +253,6 @@ export function ContactRequestsSection() {
       <StatGrid items={[
         { label: 'Open Requests', value: openCount.toString(), color: '#F59E0B' },
         { label: 'Resolved', value: resolvedCount.toString(), color: '#10B981' },
-        { label: 'Avg Response Time', value: '3.2h', color: '#3B82F6' },
         { label: 'Total', value: contacts.length.toString(), color: '#8B5CF6' },
       ]} />
       <GlassCard style={{ padding: 24 }}>
@@ -314,12 +285,7 @@ export function KnowledgeBaseSection() {
   return (
     <div>
       <SectionHeader icon={FileText} title="Knowledge Base" subtitle="Help articles, FAQs and documentation management" />
-      <StatGrid items={[
-        { label: 'Published Articles', value: '284', color: '#3B82F6' },
-        { label: 'Monthly Views', value: '1.4M', color: '#10B981' },
-        { label: 'Avg Helpfulness', value: '88%', color: '#8B5CF6' },
-        { label: 'Search Queries/Day', value: '84K', color: '#F59E0B' },
-      ]} />
+      
       <GlassCard style={{ padding: 24 }}>
         <div style={{ fontSize: 14, fontWeight: 700, color: 'var(--text-primary)', marginBottom: 16 }}>Top Articles</div>
         {[
@@ -345,12 +311,7 @@ export function CustomerSuccessSection() {
   return (
     <div>
       <SectionHeader icon={CheckCircle} title="Customer Success" subtitle="Customer health scores and success metrics" />
-      <StatGrid items={[
-        { label: 'Customer Health Score', value: '84/100', color: '#10B981' },
-        { label: 'NPS Score', value: '+72', color: '#8B5CF6' },
-        { label: 'CSAT', value: '94%', color: '#3B82F6' },
-        { label: 'Customers at Risk', value: '2.1%', color: '#EF4444' },
-      ]} />
+      
       <GlassCard style={{ padding: 24 }}>
         <div style={{ fontSize: 14, fontWeight: 700, color: 'var(--text-primary)', marginBottom: 16 }}>Enterprise Customer Health</div>
         {[
@@ -408,12 +369,7 @@ export function LoginActivitySection() {
   return (
     <div>
       <SectionHeader icon={Activity} title="Login Activity" subtitle="Monitor all login events and session activity" />
-      <StatGrid items={[
-        { label: 'Logins Today', value: '142,841', color: '#3B82F6' },
-        { label: 'Failed Attempts', value: '1,284', color: '#EF4444' },
-        { label: 'Blocked IPs', value: '84', color: '#F59E0B' },
-        { label: 'Active Sessions', value: '183,421', color: '#10B981' },
-      ]} />
+      
       <GlassCard style={{ padding: 24 }}>
         <div style={{ fontSize: 14, fontWeight: 700, color: 'var(--text-primary)', marginBottom: 16 }}>Recent Login Events</div>
         {loading && <div style={{ color: 'var(--text-muted)', fontSize: 13, padding: '12px 0' }}>Loading...</div>}
@@ -479,9 +435,6 @@ export function ThreatDetectionSection() {
       <SectionHeader icon={Shield} title="Threat Detection" subtitle="Real-time security threats and anomaly detection" />
       <StatGrid items={[
         { label: 'Active Threats', value: threats.filter(t => !t.resolved).length.toString(), color: '#EF4444' },
-        { label: 'Blocked Today', value: '1,284', color: '#F59E0B' },
-        { label: 'Anomalies Detected', value: '42', color: '#8B5CF6' },
-        { label: 'Threat Score', value: 'Low', color: '#10B981' },
       ]} />
       <GlassCard style={{ padding: 24 }}>
         <div style={{ fontSize: 14, fontWeight: 700, color: 'var(--text-primary)', marginBottom: 16 }}>Active Threat Alerts</div>
@@ -515,12 +468,7 @@ export function PermissionsSection() {
   return (
     <div>
       <SectionHeader icon={Key} title="Permissions" subtitle="Manage granular permission sets and user capabilities" />
-      <StatGrid items={[
-        { label: 'Permission Groups', value: '24', color: '#8B5CF6' },
-        { label: 'Custom Permissions', value: '142', color: '#3B82F6' },
-        { label: 'Permission Changes (7d)', value: '38', color: '#F59E0B' },
-        { label: 'Roles Using Perms', value: '8', color: '#10B981' },
-      ]} />
+      
       <GlassCard style={{ padding: 24 }}>
         <div style={{ fontSize: 14, fontWeight: 700, color: 'var(--text-primary)', marginBottom: 16 }}>Permission Groups</div>
         {[
@@ -547,12 +495,7 @@ export function ComplianceCenterSection() {
   return (
     <div>
       <SectionHeader icon={Shield} title="Compliance Center" subtitle="Regulatory compliance monitoring and reporting" />
-      <StatGrid items={[
-        { label: 'GDPR Compliance', value: '100%', color: '#10B981' },
-        { label: 'DPDP Act (India)', value: '100%', color: '#10B981' },
-        { label: 'Data Requests (30d)', value: '284', color: '#3B82F6' },
-        { label: 'Deletion Requests', value: '42', color: '#8B5CF6' },
-      ]} />
+      
       <GlassCard style={{ padding: 24 }}>
         <div style={{ fontSize: 14, fontWeight: 700, color: 'var(--text-primary)', marginBottom: 16 }}>Compliance Status</div>
         {[
@@ -581,12 +524,7 @@ export function RolesSection() {
   return (
     <div>
       <SectionHeader icon={Key} title="Roles" subtitle="Define and manage role-based access control" />
-      <StatGrid items={[
-        { label: 'Total Roles', value: '8', color: '#8B5CF6' },
-        { label: 'Custom Roles', value: '3', color: '#3B82F6' },
-        { label: 'Users with Roles', value: '41', color: '#10B981' },
-        { label: 'Role Changes (30d)', value: '12', color: '#F59E0B' },
-      ]} />
+      
       <GlassCard style={{ padding: 24 }}>
         <div style={{ fontSize: 14, fontWeight: 700, color: 'var(--text-primary)', marginBottom: 16 }}>System Roles</div>
         {[
@@ -614,12 +552,7 @@ export function TeamsSection() {
   return (
     <div>
       <SectionHeader icon={Users2} title="Teams" subtitle="Organize staff into functional teams and departments" />
-      <StatGrid items={[
-        { label: 'Total Teams', value: '12', color: '#3B82F6' },
-        { label: 'Team Members', value: '57', color: '#8B5CF6' },
-        { label: 'Active Projects', value: '24', color: '#10B981' },
-        { label: 'Avg Team Size', value: '4.8', color: '#F59E0B' },
-      ]} />
+      
       <GlassCard style={{ padding: 24 }}>
         <div style={{ fontSize: 14, fontWeight: 700, color: 'var(--text-primary)', marginBottom: 16 }}>Teams Overview</div>
         {[
@@ -646,12 +579,7 @@ export function AccessControlSection() {
   return (
     <div>
       <SectionHeader icon={Lock} title="Access Control" subtitle="Fine-grained access control and resource restrictions" />
-      <StatGrid items={[
-        { label: 'Access Policies', value: '42', color: '#8B5CF6' },
-        { label: 'IP Allowlists', value: '8', color: '#3B82F6' },
-        { label: 'Restricted Resources', value: '24', color: '#F59E0B' },
-        { label: 'Policy Violations (7d)', value: '3', color: '#EF4444' },
-      ]} />
+      
       <GlassCard style={{ padding: 24 }}>
         <div style={{ fontSize: 14, fontWeight: 700, color: 'var(--text-primary)', marginBottom: 16 }}>Access Policies</div>
         {[
@@ -676,12 +604,7 @@ export function WebhooksSection() {
   return (
     <div>
       <SectionHeader icon={Wifi} title="Webhooks" subtitle="Configure and monitor webhook endpoints and deliveries" />
-      <StatGrid items={[
-        { label: 'Active Webhooks', value: '28', color: '#3B82F6' },
-        { label: 'Deliveries Today', value: '1.4M', color: '#10B981' },
-        { label: 'Failed (24h)', value: '42', color: '#EF4444' },
-        { label: 'Avg Latency', value: '84ms', color: '#F59E0B' },
-      ]} />
+      
       <GlassCard style={{ padding: 24 }}>
         <div style={{ fontSize: 14, fontWeight: 700, color: 'var(--text-primary)', marginBottom: 16 }}>Webhook Endpoints</div>
         {[
@@ -709,12 +632,7 @@ export function IntegrationsSection() {
   return (
     <div>
       <SectionHeader icon={Zap} title="Integrations" subtitle="Third-party service integrations and connected apps" />
-      <StatGrid items={[
-        { label: 'Active Integrations', value: '34', color: '#10B981' },
-        { label: 'API Calls/Day', value: '8.4M', color: '#3B82F6' },
-        { label: 'Failed Sync (24h)', value: '12', color: '#EF4444' },
-        { label: 'Integration Partners', value: '18', color: '#8B5CF6' },
-      ]} />
+      
       <GlassCard style={{ padding: 24 }}>
         <div style={{ fontSize: 14, fontWeight: 700, color: 'var(--text-primary)', marginBottom: 16 }}>Integration Status</div>
         {[
@@ -742,12 +660,7 @@ export function SDKAccessSection() {
   return (
     <div>
       <SectionHeader icon={Key} title="SDK Access" subtitle="Manage SDK distribution and developer app access" />
-      <StatGrid items={[
-        { label: 'SDK Tokens', value: '142', color: '#8B5CF6' },
-        { label: 'Active Apps', value: '84', color: '#3B82F6' },
-        { label: 'SDK Downloads (30d)', value: '2,841', color: '#10B981' },
-        { label: 'SDK Version', value: 'v3.4.1', color: '#F59E0B' },
-      ]} />
+      
       <GlassCard style={{ padding: 24 }}>
         <div style={{ fontSize: 14, fontWeight: 700, color: 'var(--text-primary)', marginBottom: 16 }}>SDK Distribution</div>
         <BarList items={[
@@ -765,12 +678,7 @@ export function APIAnalyticsSection() {
   return (
     <div>
       <SectionHeader icon={BarChart2} title="API Analytics" subtitle="API usage metrics, performance and error rates" />
-      <StatGrid items={[
-        { label: 'API Calls Today', value: '42.1M', color: '#3B82F6' },
-        { label: 'Avg Response Time', value: '42ms', color: '#10B981' },
-        { label: 'Error Rate', value: '0.08%', color: '#EF4444' },
-        { label: 'P99 Latency', value: '284ms', color: '#F59E0B' },
-      ]} />
+      
       <GlassCard style={{ padding: 24 }}>
         <div style={{ fontSize: 14, fontWeight: 700, color: 'var(--text-primary)', marginBottom: 16 }}>Top API Endpoints</div>
         {[
@@ -796,12 +704,7 @@ export function DBHealthSection() {
   return (
     <div>
       <SectionHeader icon={Database} title="Database Health" subtitle="Database performance, connections and query metrics" />
-      <StatGrid items={[
-        { label: 'DB Uptime', value: '99.99%', color: '#10B981' },
-        { label: 'Avg Query Time', value: '8ms', color: '#3B82F6' },
-        { label: 'Active Connections', value: '284', color: '#8B5CF6' },
-        { label: 'DB Size', value: '2.84 TB', color: '#F59E0B' },
-      ]} />
+      
       <GlassCard style={{ padding: 24 }}>
         <div style={{ fontSize: 14, fontWeight: 700, color: 'var(--text-primary)', marginBottom: 16 }}>Database Metrics</div>
         <BarList items={[
@@ -819,12 +722,7 @@ export function QueueMonitoringSection() {
   return (
     <div>
       <SectionHeader icon={Activity} title="Queue Monitoring" subtitle="Message queue health, throughput and backlog status" />
-      <StatGrid items={[
-        { label: 'Messages/Second', value: '8,420', color: '#3B82F6' },
-        { label: 'Queue Backlog', value: '1,284', color: '#F59E0B' },
-        { label: 'Consumer Groups', value: '24', color: '#8B5CF6' },
-        { label: 'Failed Messages (24h)', value: '42', color: '#EF4444' },
-      ]} />
+      
       <GlassCard style={{ padding: 24 }}>
         <div style={{ fontSize: 14, fontWeight: 700, color: 'var(--text-primary)', marginBottom: 16 }}>Queue Status</div>
         {[
@@ -851,12 +749,7 @@ export function ErrorLogsSection() {
   return (
     <div>
       <SectionHeader icon={AlertTriangle} title="Error Logs" subtitle="Application error tracking and stack traces" />
-      <StatGrid items={[
-        { label: 'Errors Today', value: '284', color: '#EF4444' },
-        { label: 'Critical Errors', value: '3', color: '#EF4444' },
-        { label: 'Resolved (24h)', value: '241', color: '#10B981' },
-        { label: 'Affected Users', value: '142', color: '#F59E0B' },
-      ]} />
+      
       <GlassCard style={{ padding: 24 }}>
         <div style={{ fontSize: 14, fontWeight: 700, color: 'var(--text-primary)', marginBottom: 16 }}>Recent Errors</div>
         {[
@@ -884,12 +777,7 @@ export function BackupsSection() {
   return (
     <div>
       <SectionHeader icon={HardDrive} title="Backups" subtitle="Database and file backup schedules and restore points" />
-      <StatGrid items={[
-        { label: 'Last Backup', value: '2h ago', color: '#10B981' },
-        { label: 'Backup Size', value: '2.84 TB', color: '#3B82F6' },
-        { label: 'Retention Policy', value: '30 days', color: '#8B5CF6' },
-        { label: 'Recovery Time', value: '<15 min', color: '#F59E0B' },
-      ]} />
+      
       <GlassCard style={{ padding: 24 }}>
         <div style={{ fontSize: 14, fontWeight: 700, color: 'var(--text-primary)', marginBottom: 16 }}>Backup Schedule</div>
         {[
@@ -1031,12 +919,7 @@ export function SMTPSection() {
           {saved && <span style={{ fontSize: 13, color: '#10B981', fontWeight: 600 }}>Saved!</span>}
         </div>
       </GlassCard>
-      <StatGrid items={[
-        { label: 'Emails Sent Today', value: '284K', color: '#3B82F6' },
-        { label: 'Delivery Rate', value: '99.2%', color: '#10B981' },
-        { label: 'Bounce Rate', value: '0.8%', color: '#F59E0B' },
-        { label: 'Spam Rate', value: '0.02%', color: '#EF4444' },
-      ]} />
+      
     </div>
   )
 }
@@ -1087,10 +970,7 @@ export function SMSGatewaySection() {
     <div>
       <SectionHeader icon={MessageSquare} title="SMS Gateway" subtitle="SMS delivery gateway configuration and status" />
       <StatGrid items={[
-        { label: 'Primary Gateway', value: smsProvider || 'MSG91', color: '#8B5CF6' },
-        { label: 'SMS Sent Today', value: '84K', color: '#3B82F6' },
-        { label: 'Delivery Rate', value: '98.7%', color: '#10B981' },
-        { label: 'Balance', value: '₹24,800', color: '#F59E0B' },
+        { label: 'Primary Gateway', value: smsProvider || 'Not set', color: '#8B5CF6' },
       ]} />
       <GlassCard style={{ padding: 24 }}>
         <div style={{ fontSize: 14, fontWeight: 700, color: 'var(--text-primary)', marginBottom: 16 }}>Gateway Configuration</div>
@@ -1162,12 +1042,7 @@ export function PushConfigSection() {
   return (
     <div>
       <SectionHeader icon={Bell} title="Push Notifications Config" subtitle="FCM/APNs configuration and delivery settings" />
-      <StatGrid items={[
-        { label: 'Push Sent Today', value: '1.84M', color: '#3B82F6' },
-        { label: 'Delivery Rate', value: '96.4%', color: '#10B981' },
-        { label: 'Opt-in Rate', value: '84%', color: '#8B5CF6' },
-        { label: 'Click-through Rate', value: '14.2%', color: '#F59E0B' },
-      ]} />
+      
       <GlassCard style={{ padding: 24 }}>
         <div style={{ fontSize: 14, fontWeight: 700, color: 'var(--text-primary)', marginBottom: 16 }}>Push Service Configuration</div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 12, marginBottom: 16 }}>
@@ -1236,12 +1111,7 @@ export function MapsAPISection() {
   return (
     <div>
       <SectionHeader icon={MapPin} title="Maps Config" subtitle="OpenStreetMap + Leaflet (100% free) — no paid API keys required" />
-      <StatGrid items={[
-        { label: 'Map Tile Requests Today', value: '42.1M', color: '#3B82F6' },
-        { label: 'Geocoding Calls', value: '18.4K', color: '#10B981' },
-        { label: 'Avg Tile Load Time', value: '84ms', color: '#8B5CF6' },
-        { label: 'Monthly Cost', value: '₹0', color: '#F59E0B' },
-      ]} />
+      
       <GlassCard style={{ padding: 24, marginBottom: 16 }}>
         <div style={{ fontSize: 14, fontWeight: 700, color: 'var(--text-primary)', marginBottom: 8 }}>Map Provider</div>
         <div style={{ padding: '10px 14px', background: 'rgba(16,185,129,0.08)', border: '1px solid rgba(16,185,129,0.25)', borderRadius: 10, marginBottom: 16 }}>
@@ -1333,9 +1203,6 @@ export function AISettingsSection() {
       <SectionHeader icon={Brain} title="AI Settings" subtitle="AI model configuration and behavior settings" />
       <StatGrid items={[
         { label: 'AI Model', value: aiModel || 'GPT-4o', color: '#8B5CF6' },
-        { label: 'Tokens/Day', value: '42M', color: '#3B82F6' },
-        { label: 'AI Cost (30d)', value: '₹2.4L', color: '#F59E0B' },
-        { label: 'AI Accuracy', value: '91.4%', color: '#10B981' },
       ]} />
       <GlassCard style={{ padding: 24 }}>
         <div style={{ fontSize: 14, fontWeight: 700, color: 'var(--text-primary)', marginBottom: 16 }}>AI Configuration</div>
@@ -1452,12 +1319,7 @@ export function PlatformConfigSection() {
           </div>
         ))}
       </GlassCard>
-      <StatGrid items={[
-        { label: 'App Version', value: 'v4.2.0', color: '#10B981' },
-        { label: 'API Version', value: 'v3.4.1', color: '#3B82F6' },
-        { label: 'Maintenance Mode', value: 'Off', color: '#10B981' },
-        { label: 'Registration', value: 'Open', color: '#8B5CF6' },
-      ]} />
+      
     </div>
   )
 }
