@@ -87,3 +87,26 @@ def get_current_admin(token: str = Depends(oauth2_scheme), db: Session = Depends
             return user
 
     raise HTTPException(status_code=401, detail="Not an admin token")
+
+
+def require_token(token: str = Depends(oauth2_scheme), db: Session = Depends(get_db)):
+    """Router-level guard: any valid, active login (user OR admin token). 401 for anonymous callers."""
+    if not token:
+        raise HTTPException(status_code=401, detail="Not authenticated")
+    try:
+        payload = jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM], options={"verify_sub": False})
+    except (JWTError, ValueError, TypeError):
+        raise HTTPException(status_code=401, detail="Invalid token")
+    try:
+        admin_id = payload.get("admin_id") if payload.get("admin_id") is not None else (payload.get("sub") if payload.get("is_admin") else None)
+        if admin_id is not None:
+            admin = db.query(models.AdminUser).filter(models.AdminUser.id == int(admin_id)).first()
+            if admin and admin.is_active:
+                return admin
+        elif payload.get("sub") is not None:
+            user = db.query(models.User).filter(models.User.id == int(payload["sub"])).first()
+            if user and user.is_active:
+                return user
+    except (ValueError, TypeError):
+        pass
+    raise HTTPException(status_code=401, detail="Invalid token")

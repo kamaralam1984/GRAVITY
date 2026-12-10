@@ -442,6 +442,8 @@ function LiveTrackingInner() {
     const token = typeof window !== 'undefined'
       ? (localStorage.getItem('gv_token') || localStorage.getItem('gravity_token') || '')
       : ''
+    // No user session (e.g. an admin-only login): the server rejects the socket, so don't retry-loop every 3 s.
+    if (!token) { setWsStatus('disconnected'); return () => {} }
     const userId = typeof window !== 'undefined'
       ? (localStorage.getItem('gravity_user_id') ?? 'viewer')
       : 'viewer'

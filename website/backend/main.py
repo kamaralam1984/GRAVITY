@@ -32,7 +32,7 @@ from routers import commands
 from routers import airdroid
 from routers import files as files_router
 from routers import streaming
-from auth import get_current_admin
+from auth import get_current_admin, require_token
 import cache
 
 # Create tables AFTER every router module (commands, privacy_loc, social, monitor,
@@ -68,29 +68,32 @@ app.include_router(families.router, prefix="/families", tags=["Families"])
 app.include_router(devices.router, prefix="/devices", tags=["Devices"])
 app.include_router(geofences.router, prefix="/geofences", tags=["Geofences"])
 app.include_router(sos_router.router, prefix="/sos", tags=["SOS"])
-app.include_router(check_ins.router, prefix="/check-ins", tags=["Check-Ins"])
-app.include_router(journeys.router, prefix="/journeys", tags=["Journeys"])
+app.include_router(check_ins.router, prefix="/check-ins", tags=["Check-Ins"], dependencies=[Depends(require_token)])
+app.include_router(journeys.router, prefix="/journeys", tags=["Journeys"], dependencies=[Depends(require_token)])
 app.include_router(chat.router, prefix="/chat", tags=["Family Chat"])
-app.include_router(driving.router, prefix="/driving", tags=["Driving Safety"])
-app.include_router(health.router, prefix="/health", tags=["Health"])
-app.include_router(notifications.router, prefix="/notifications", tags=["Notifications"])
+app.include_router(driving.router, prefix="/driving", tags=["Driving Safety"], dependencies=[Depends(require_token)])
+app.include_router(health.router, prefix="/health", tags=["Health"], dependencies=[Depends(require_token)])
+app.include_router(notifications.router, prefix="/notifications", tags=["Notifications"], dependencies=[Depends(require_token)])
 app.include_router(plans.router, prefix="/plans", tags=["Plans"])
 app.include_router(emergency.router, prefix="/emergency-profile", tags=["Emergency Profile"])
-app.include_router(support_tickets.router, prefix="/support", tags=["Support"])
-app.include_router(audit.router, prefix="/audit", tags=["Audit"])
-app.include_router(coupons.router, prefix="/coupons", tags=["Coupons"])
+app.include_router(support_tickets.router, prefix="/support", tags=["Support"], dependencies=[Depends(require_token)])
+app.include_router(audit.router, prefix="/audit", tags=["Audit"], dependencies=[Depends(require_token)])
+app.include_router(coupons.router, prefix="/coupons", tags=["Coupons"], dependencies=[Depends(require_token)])
 app.include_router(payments.router, prefix="/payments", tags=["Payments"])
 app.include_router(stripe_router.router, prefix="/stripe", tags=["Stripe"])
 app.include_router(social_auth.router, prefix="/auth/social", tags=["Social Auth"])
-app.include_router(subscriptions.router, prefix="/subscriptions", tags=["Subscriptions"])
+app.include_router(subscriptions.router, prefix="/subscriptions", tags=["Subscriptions"], dependencies=[Depends(require_token)])
 app.include_router(security_logs.router, prefix="/security", tags=["Security"])
 app.include_router(titan_router.router, prefix="/titan", tags=["Titan - Smart Locks"])
 app.include_router(venus_router.router, prefix="/venus", tags=["Venus - Vehicle Tracking"])
 app.include_router(cosmo_router.router, prefix="/cosmo", tags=["Cosmo AI - Dashcam"])
-app.include_router(ai_guardian_router, prefix="/api", tags=["AI Guardian"])
-app.include_router(kids_elder.router, prefix="/gravity", tags=["Kids & Elder"])
+app.include_router(ai_guardian_router, prefix="/api", tags=["AI Guardian"], dependencies=[Depends(require_token)])
+# Also without the /api prefix: nginx (VPS) and the Mac standby proxy strip "/api" before the request reaches
+# FastAPI, so the website's /api/ai-guardian/... calls arrive here as /ai-guardian/...
+app.include_router(ai_guardian_router, include_in_schema=False, dependencies=[Depends(require_token)])
+app.include_router(kids_elder.router, prefix="/gravity", tags=["Kids & Elder"], dependencies=[Depends(require_token)])
 app.include_router(monitoring.router, prefix="/monitoring", tags=["Monitoring"])
-app.include_router(school_router.router, prefix="/school", tags=["School Schedule"])
+app.include_router(school_router.router, prefix="/school", tags=["School Schedule"], dependencies=[Depends(require_token)])
 app.include_router(social.router, prefix="", tags=["Social"])
 app.include_router(monitor.router, prefix="/monitor", tags=["Monitoring (Transparent)"])
 app.include_router(super_admin_stats_router, prefix="/super-admin-api", tags=["Super Admin Stats"])

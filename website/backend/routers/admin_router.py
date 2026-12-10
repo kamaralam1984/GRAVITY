@@ -539,7 +539,7 @@ def list_elderly(
         q = q.filter(models.User.name.ilike(f"%{search}%"))
     # deduplicate by user
     seen_ids: set = set()
-    rows = q.order_by(desc(models.HealthRecord.recorded_at)).all()
+    rows = q.order_by(desc(models.HealthRecord.created_at)).all()
     unique_rows = []
     for user, record in rows:
         if user.id not in seen_ids:

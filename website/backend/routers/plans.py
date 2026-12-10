@@ -5,6 +5,7 @@ from pydantic import BaseModel
 from typing import Optional
 from database import get_db
 import models
+from auth import get_current_admin
 
 router = APIRouter()
 
@@ -24,7 +25,8 @@ def get_plans():
     return PLAN_DETAILS
 
 @router.post("/subscribe")
-def subscribe(data: SubscriptionUpgrade, db: Session = Depends(get_db)):
+def subscribe(data: SubscriptionUpgrade, admin=Depends(get_current_admin), db: Session = Depends(get_db)):
+    # admin-only: changes a family's plan without any payment check (paid upgrades go through payments/stripe)
     if data.plan not in PLAN_DETAILS:
         raise HTTPException(status_code=400, detail="Invalid plan")
     sub = db.query(models.Subscription).filter(models.Subscription.family_id == data.family_id).first()
@@ -41,7 +43,7 @@ def subscribe(data: SubscriptionUpgrade, db: Session = Depends(get_db)):
     return {"message": "Subscription updated", "plan": data.plan}
 
 @router.get("/stats")
-def plan_stats(db: Session = Depends(get_db)):
+def plan_stats(admin=Depends(get_current_admin), db: Session = Depends(get_db)):
     total = db.query(func.count(models.Family.id)).scalar()
     free = db.query(func.count(models.Family.id)).filter(models.Family.plan == "free").scalar()
     premium = db.query(func.count(models.Family.id)).filter(models.Family.plan == "premium").scalar()

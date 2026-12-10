@@ -204,8 +204,21 @@ def regenerate_invite_code(family_id: int, user: models.User = Depends(get_curre
     return {"invite_code": family.invite_code}
 
 
+def _require_member(family_id: int, user: models.User, db: Session, owner_only: bool = False) -> None:
+    """403 unless `user` belongs to the family (or owns it, when owner_only)."""
+    owns = db.query(models.Family).filter(models.Family.id == family_id, models.Family.owner_id == user.id).first()
+    if owns:
+        return
+    if not owner_only and db.query(models.FamilyMember).filter(
+        models.FamilyMember.family_id == family_id, models.FamilyMember.user_id == user.id
+    ).first():
+        return
+    raise HTTPException(status_code=403, detail="Not allowed for this family")
+
+
 @router.get("/{family_id}/members")
-def get_members(family_id: int, db: Session = Depends(get_db)):
+def get_members(family_id: int, user: models.User = Depends(get_current_user), db: Session = Depends(get_db)):
+    _require_member(family_id, user, db)
     key = cache.ck("family", family_id, "members")
     cached = cache.cget(key)
     if cached is not None:
@@ -248,8 +261,9 @@ def get_members(family_id: int, db: Session = Depends(get_db)):
 
 
 @router.get("/{family_id}/data-log")
-def get_family_data_log(family_id: int, limit: int = 100, db: Session = Depends(get_db)):
+def get_family_data_log(family_id: int, limit: int = 100, user: models.User = Depends(get_current_user), db: Session = Depends(get_db)):
     """Return all events from this family's dedicated table."""
+    _require_member(family_id, user, db)
     table = f"family_{family_id}_data"
     try:
         rows = db.execute(text(f"SELECT * FROM {table} ORDER BY recorded_at DESC LIMIT :limit"), {"limit": limit}).fetchall()
@@ -259,8 +273,9 @@ def get_family_data_log(family_id: int, limit: int = 100, db: Session = Depends(
 
 
 @router.post("/{family_id}/init-table")
-def init_family_table(family_id: int, db: Session = Depends(get_db)):
+def init_family_table(family_id: int, user: models.User = Depends(get_current_user), db: Session = Depends(get_db)):
     """Create family table if it doesn't exist (for existing families)."""
+    _require_member(family_id, user, db, owner_only=True)
     family = db.query(models.Family).filter(models.Family.id == family_id).first()
     if not family:
         raise HTTPException(status_code=404, detail="Family not found")
