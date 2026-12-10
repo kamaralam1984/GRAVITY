@@ -1495,7 +1495,7 @@ export function FamilyMapSection() {
       const L = (Lmod as any).default ?? Lmod;
       try { (L.Icon.Default.prototype as any)._getIconUrl = undefined; } catch {}
       const map = L.map(mapDivRef.current, { zoomControl: false, attributionControl: false, scrollWheelZoom: false }).setView([28.6139, 77.209], 12);
-      L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', { subdomains: 'abcd', maxZoom: 20 }).addTo(map);
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, className: 'kvl-tiles-dark' }).addTo(map);
       mapRef.current = { map, L };
       setMapReady(true);
     });

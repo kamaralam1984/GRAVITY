@@ -653,3 +653,14 @@ body {
   0%, 100% { transform: scale(1);   opacity: 0.8; }
   50%       { transform: scale(2.2); opacity: 0; }
 }
+
+/* ── Map tiles: free OpenStreetMap recoloured for the dark theme (CARTO dark tiles now need a paid key) ── */
+.kvl-tiles-dark { filter: invert(1) hue-rotate(180deg) brightness(0.92) contrast(0.88) saturate(0.55); }
+html:not(.dark) .kvl-tiles-dark { filter: none; }
+
+/* ── Mobile / installed-app polish ── */
+body { overflow-x: clip; }                       /* no sideways page scroll on phones (clip keeps sticky headers working) */
+html { -webkit-tap-highlight-color: transparent; }
+html.pwa-standalone body { overscroll-behavior-y: contain; -webkit-user-select: none; user-select: none; }
+html.pwa-standalone input, html.pwa-standalone textarea, html.pwa-standalone [contenteditable] { -webkit-user-select: text; user-select: text; }
+@media (max-width: 520px) { .kvl-hdr-title { display: none !important; } }   /* header centre title collides with buttons on phones */

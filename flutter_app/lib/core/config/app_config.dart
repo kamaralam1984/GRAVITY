@@ -25,18 +25,18 @@ class AppConfig {
   static const int wsMaxReconnectAttempts = 10;
   static const Duration wsPingInterval = Duration(seconds: 30);
 
-  // Map tiles — CartoDB basemaps: free, no API key, premium look.
-  // Light = Positron, Dark = Dark Matter.
+  // Map tiles — OpenStreetMap (free, no API key). CARTO basemaps now require a paid API key and
+  // return an 'API KEY REQUIRED' image instead of the map. Dark mode uses the same tiles.
   static const String mapTileUrl =
-      'https://basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png';
+      'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
   static const String mapDarkTileUrl =
-      'https://basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png';
+      'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
 
   // Map attribution
   static const String mapAttribution =
-      '© OpenStreetMap © CARTO';
+      '© OpenStreetMap contributors';
   static const String mapDarkAttribution =
-      '© OpenStreetMap © CARTO';
+      '© OpenStreetMap contributors';
 
   // Push notifications
   static const String fcmChannelId = 'kvl_track_default';

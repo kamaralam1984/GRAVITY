@@ -1,6 +1,7 @@
 import './globals.css'
 import 'leaflet/dist/leaflet.css'
 import LoaderProvider from '@/components/effects/LoaderProvider'
+import PwaSetup from '@/components/pwa/PwaSetup'
 
 // Using system font fallbacks to avoid Google Fonts network dependency
 const inter = { variable: '--font-inter' }
@@ -33,12 +34,26 @@ export const metadata = {
     creator: "@kvlbusinesssolutions",
   },
   icons: {
-    icon: "/favicon.svg",
-    shortcut: "/favicon.svg",
-    apple: "/favicon.svg",
+    icon: [
+      { url: "/icons/favicon-32.png", sizes: "32x32", type: "image/png" },
+      { url: "/icons/icon-192x192.png", sizes: "192x192", type: "image/png" },
+    ],
+    shortcut: "/icons/favicon-32.png",
+    apple: [{ url: "/icons/apple-touch-icon.png", sizes: "180x180" }],
   },
   robots: { index: true, follow: true },
   manifest: "/manifest.json",
+  // iPhone: run full-screen from the home screen, like an app
+  appleWebApp: { capable: true, title: "KVL Track", statusBarStyle: "black" },
+  applicationName: "KVL Track",
+  formatDetection: { telephone: false },
+  other: { "mobile-web-app-capable": "yes" },
+}
+
+export const viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#0B0D13",
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -59,6 +74,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <LoaderProvider>
           {children}
         </LoaderProvider>
+        <PwaSetup />
       </body>
     </html>
   )

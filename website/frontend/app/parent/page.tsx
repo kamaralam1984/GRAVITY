@@ -300,7 +300,7 @@ export default function ParentPage() {
 
         {/* Center: Section title */}
         <AnimatePresence mode="wait">
-          <motion.span key={activeTab} initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 6 }} transition={{ duration: 0.18 }}
+          <motion.span key={activeTab} className="kvl-hdr-title" initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 6 }} transition={{ duration: 0.18 }}
             style={{ color: T.text, fontSize: 13, fontWeight: 600, position: 'absolute', left: '50%', transform: 'translateX(-50%)', whiteSpace: 'nowrap' as const }}>
             {SECTION_TITLES[activeTab]}
           </motion.span>

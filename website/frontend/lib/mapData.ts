@@ -158,14 +158,14 @@ export const MAP_MEMBERS: MapMember[] = [
 /* ── Tile layer URLs ─────────────────────────────────────────── */
 export const MAP_TILES: Record<MapStyle, { url: string; attribution: string; maxZoom: number }> = {
   dark: {
-    url: 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',
-    attribution: '© OpenStreetMap © CARTO',
-    maxZoom: 20,
+    url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',  // recolour with className 'kvl-tiles-dark'
+    attribution: '© OpenStreetMap',
+    maxZoom: 19,
   },
   voyager: {
-    url: 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',
-    attribution: '© OpenStreetMap © CARTO',
-    maxZoom: 20,
+    url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+    attribution: '© OpenStreetMap',
+    maxZoom: 19,
   },
   satellite: {
     url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',

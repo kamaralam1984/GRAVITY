@@ -52,17 +52,19 @@ export const TILE_CHAINS: Record<'dark' | 'voyager' | 'satellite', TileSource[]>
   dark: [
     ...mapboxSources('dark-v11', 'mapbox-dark', 'Dark'),
     {
-      id: 'carto-dark',
-      label: 'Dark (CartoDB + OpenStreetMap)',
-      url: 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',
-      opts: { subdomains: 'abcd', maxZoom: 20 },
+      // CARTO basemaps now need an API key (they return an 'API KEY REQUIRED' image with HTTP 200, so the
+      // fallback never triggered). Free OpenStreetMap tiles, recoloured dark via the .kvl-tiles-dark CSS filter.
+      id: 'osm-dark',
+      label: 'Dark (OpenStreetMap)',
+      url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+      opts: { maxZoom: 19, className: 'kvl-tiles-dark' },
       isPaid: false,
     },
     {
       id: 'osm-standard',
       label: 'Standard (OpenStreetMap — always-on)',
-      url: 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
-      opts: { subdomains: 'abc', maxZoom: 19 },
+      url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+      opts: { maxZoom: 19 },
       isPaid: false,
     },
   ],
@@ -70,17 +72,10 @@ export const TILE_CHAINS: Record<'dark' | 'voyager' | 'satellite', TileSource[]>
   voyager: [
     ...mapboxSources('streets-v12', 'mapbox-streets', 'Streets'),
     {
-      id: 'carto-voyager',
-      label: 'Voyager (CartoDB + OpenStreetMap)',
-      url: 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',
-      opts: { subdomains: 'abcd', maxZoom: 20 },
-      isPaid: false,
-    },
-    {
       id: 'osm-standard',
       label: 'Standard (OpenStreetMap — always-on)',
-      url: 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
-      opts: { subdomains: 'abc', maxZoom: 19 },
+      url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+      opts: { maxZoom: 19 },
       isPaid: false,
     },
   ],
@@ -104,8 +99,8 @@ export const TILE_CHAINS: Record<'dark' | 'voyager' | 'satellite', TileSource[]>
     {
       id: 'osm-standard',
       label: 'Standard (OpenStreetMap — always-on)',
-      url: 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
-      opts: { subdomains: 'abc', maxZoom: 19 },
+      url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+      opts: { maxZoom: 19 },
       isPaid: false,
     },
   ],

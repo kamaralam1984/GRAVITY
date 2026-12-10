@@ -371,6 +371,7 @@ export default function SOSEmergencyPage() {
                   marginBottom: 32,
                   userSelect: 'none',
                   WebkitUserSelect: 'none',
+                  overflowX: 'clip',   // pulse rings are wider than a phone screen
                 }}
               >
                 <div style={{ position: 'relative', width: 220, height: 220 }}>

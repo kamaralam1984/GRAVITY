@@ -1,26 +1,37 @@
 {
+  "id": "/?app=kvltrack",
   "name": "KVL Track — Family Safety",
   "short_name": "KVL Track",
-  "description": "Family safety platform with real-time location sharing and SOS alerts",
-  "start_url": "/child",
+  "description": "Family safety: live location, SOS alerts, safe zones and family chat",
+  "lang": "en-IN",
+  "start_url": "/app?source=pwa",
   "scope": "/",
   "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
   "background_color": "#0B0D13",
-  "theme_color": "#D4A853",
-  "orientation": "portrait-primary",
-  "categories": ["lifestyle", "utilities"],
+  "theme_color": "#0B0D13",
+  "categories": ["lifestyle", "utilities", "navigation"],
   "prefer_related_applications": false,
   "icons": [
-    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
-    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+    { "src": "/icons/icon-192x192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512x512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/maskable-512x512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
   "shortcuts": [
     {
       "name": "SOS Emergency",
       "short_name": "SOS",
-      "description": "Send emergency SOS alert",
-      "url": "/child#sos",
-      "icons": [{ "src": "/favicon.svg", "sizes": "any" }]
+      "description": "Send an emergency SOS alert",
+      "url": "/child?source=pwa#sos",
+      "icons": [{ "src": "/icons/icon-192x192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Live Family Map",
+      "short_name": "Live Map",
+      "description": "See where your family is right now",
+      "url": "/live-tracking?source=pwa",
+      "icons": [{ "src": "/icons/icon-192x192.png", "sizes": "192x192", "type": "image/png" }]
     }
   ]
 }

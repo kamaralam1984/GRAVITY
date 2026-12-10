@@ -308,12 +308,12 @@ function MapView({ members, selected }: { members: FamilyMember[]; selected: Fam
       }).setView([28.6139, 77.209], 12)
 
       const darkTile = L.tileLayer(
-        'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',
-        { subdomains: 'abcd', maxZoom: 20 },
+        'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+        { maxZoom: 19, className: 'kvl-tiles-dark' },
       )
       const lightTile = L.tileLayer(
-        'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',
-        { subdomains: 'abcd', maxZoom: 20 },
+        'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+        { maxZoom: 19 },
       )
       darkTile.addTo(map)
 
